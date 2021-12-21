@@ -72,3 +72,60 @@ Microsoft does recommend that if you're allowing requests from the same Azure re
 
 And finally, you can include exceptions. These exceptions include allowing trusted Microsoft services to access the storage account. A Microsoft trusted service is a backup Azure monitor, site recovery, etc.
 Just be careful you don't unintentionally block access to your users, or services that need access to that storage account.
+
+Generate shared access signature
+
+A Shared Access Signature is URI that allows us to control client access to our storage account. When we use a Shared Access Signature, or SAS, it means that we do not have to share the account keys and this is a Microsoft best practice. Whenever possible, use a SAS over the account keys. A SAS will allow us to 
+1. Set time limits, 
+2. Specify the allowed permissions that the client has access to in the storage account
+3. Restrict the protocol in which you can connect to the storage account 
+4. Restrict access from IP address ranges or a specific IP address. 
+
+There are three types of Shared Access Signatures. 
+1. Service SAS which allows access to only one storage service. For example, a Service SAS would allow access to the file service or the Blob service or the queue, or the table. If you need access to all the services or a combination of them, then you'll use an 
+2. Account SAS which allows us to access all the services or a combination of services, For example, file and/or a Blob and/or a queue and/or a table. 
+3. User SAS allows access to the Blob service only and access is granted via Azure Active Directory credentials. 
+
+Let's pop into the portal and create a Shared Access Signature. The first place you need to start is in the storage account and you'll find Shared Access Signatures under settings. Now we can start building our Shared Access Signature. 
+The first thing you'll want to do is select which services are allowed. I'm only going to allow Blob and file services to be accessed. Then select the allowed resource types. I'll select service, container, and object. Ensure that the allowed permissions are checked. In this case, I am going to unselect delete, therefore, the client does not have delete permission. You can enable Blob versioning permissions. This is followed by setting the start and expiry date and time. I'm just going to change the day here. Select your time zone, if required and the allowed IP addresses. Again, this can be a single IP or a range. Finally, select your allowed protocols. Can the client access that storage account over HTTPS only, or both HTTPS and HTTP? Once you're happy with all of your settings, go ahead, generate the SAS and connection string. The connection string has all the endpoints for all the services even though we unchecked two of them. We can see the Blob endpoint followed by our queue endpoint, the file endpoint, and then the table endpoint. Below that is the SAS token. The SAS token contains all of the access in permission details. You can append the SAS token to the storage service, or I like to just copy it from the URLs below, and you'll notice that the Blob service SAS URL and the file service SAS URL were created for us. Let's take a look at these in a little bit more detail. The first thing in this URL is the endpoint to that specific service. In this case, it would be the Blob service. That takes us right up to that first question mark. Following the question mark, We had the various settings that we selected to create the Shared Access Signature. Starting with SV, which is the storage services version. The next setting starts after the ampersand and this is SS. These are the allowed services. Here are B and F, Blob, and file. SRT is the allowed resource type. Service, container, and object. This is followed by the allowed permissions, which is SP, and we have read, write, list, etc. SE is the start and end dates. That takes us way down to the last line. The next setting after the ampersand is the SPR. These are the allowed protocols, as you recall, we only allowed HTTPS, and finally, SIG was the key that we assigned the SAS to. 
+
+
+Manage access keys
+An Azure storage account has two access keys, a primary and a secondary key. These keys are used to authenticate application requests to the storage account, and whoever or whatever has access to those keys will have unrestricted access to the entire storage account. Because of this, there are several Microsoft best practices that you need to be aware of
+1. Microsoft recommends that you use the Azure Key Vault to manage your access keys. 
+2. Do not share the keys
+3. Use a shared access signature whenever possible
+4. Regenerate your keys regularly, or if you suspect that the keys have been compromised. 
+
+When you do need to regenerate a key, because it's been some time since you've last regenerated, or you suspect that your keys have been compromised, it's a really simple procedure. The first thing you'll do is update your apps to use the second key. You'll regenerate the first key, update the apps to use the first key, and regenerate the second key. And Microsoft recommends using the same key for all apps, as it's much easier to update and track the keys, especially after key generation. 
+
+Let's take a look at this procedure in action in the portal. You will find access keys under settings in your storage account, and going back to our previous procedure, the first thing you'll need to do before you start regenerating the keys is you'll update your apps to use key two, using the connection string. This ensures that the applications are not disrupted during generation. Once the apps are now using key two, you will regenerate key one. Any apps that are currently using this key will not be able to access the storage account. You would then provide the new connection string from key one to the apps that are using the key two connection string. Then you would regenerate key two. Any apps that are using key two will no longer be able to access the storage account. And that's all there is to it. Remember to regenerate the keys on a regular schedule, don't share the keys, and if you suspect that your keys have been compromised, regenerate immediately to protect your storage account.
+
+
+Implement Azure Storage replication
+Azure storage accounts are replicated, ensuring durability and availability. To make this a little easier to digest, I've broken down the replication options into 
+1. Replication within a primary region
+2. Replication within the secondary region. 
+
+In the primary region, we have two choices
+Locally Redundant Storage, LRS 
+Zone Redundant Storage, ZRS. 
+
+Locally Redundant Storage provides 11 nines of durability. There are three copies of the data within the same data center. LRS is supported on general-purpose v1, v2, blob, BlobBlock, and FileStorage. LRS only protects against node failure. If you need to protect against data center failure, then you need to implement ZRS or Zone Redundant Storage. 
+
+Zone Redundant Storage supports 12 nines of durability. And the data is replicated synchronously across three storage clusters within the same region. Each cluster is isolated in an availability zone. ZRS supports Gpv2, blockblobstorage and filestorage. This is the default replication setting when creating availability sets. ZRS protects against node and data center failure. That's it for the primary region replication options. 
+
+Now onto the secondary region options. All of the replication options that include a secondary region will have 16 nines of durability. There are four options, basically is two options and then we add read to them. 
+We have 
+ Geo-Redundant Storage, GRS
+ Geo-Zone Redundant Storage, GZRS
+ Read Access Geo-Redundant Storage, RA-GRS
+ Read Access Geo-Zone Redundant Storage, RA-GZRS. 
+
+In all of these scenarios, data is synchronously copied within the primary region or availability zones. The data is asynchronously copied to a physical location in the secondary region. Let's explore each of these options in a little bit more detail. Starting with Geo-Redundant Storage or GRS. Data is replicated to a data center in a secondary region. Typically this data center is over 300 miles from the primary data center. This means that there are six copies of your data, GRS support GPv1, GPv2, and BlobStorage accounts. GRS protects against node failure, data center failure in region-wide outages. If you require read access from the secondary region if the primary region becomes unavailable, then use Read Access GRS. When you implement this replication solution, data can be read from the replica without Microsoft first initiating a fail-over. The secondary endpoint for read access, GRS is youraccount-secondary.blob.core.windows.net. And the same access keys are used for both endpoints. 
+Moving on to Geo-Zone Redundant Storage or GZRS. Data is replicated to an availability zone in a secondary region. This means there are three copies in an availability zone in the primary region and three copies in the availability zone in the secondary region. This is only supported on general-purpose V2 storage accounts. It protects against node failure, data center failure, and region-wide outages. And as before, if you need to implement read access from this, then you would use RA-GZRS.
+ 
+Let's pop into the portal and configure our storage account. As you may recall, when we created the storage account, I selected Locally Redundant Storage. I did this because this storage account is not critical and it saves costs. If I decide I want to protect the storage account from a local failure, I need to enable geo-replication and this setting can be found within your storage account blade under settings. But notice, before I can enable geo-replication, I must first update my replication type and this can be found under configuration. Under replication, I can then select from geo-redundant storage or read-access geo-redundant storage. You'll notice that there is no zone redundant storage options here. If you're going to move to zone redundant storage, then you will have to do a manual migration of data. I'm going to select GRS, save. I can now pop back into geo-replication and easily see the replication location and status. As I'm in Canada, the data will replicate to the other Canadian data center only. Your replication locations will be dependent on your regions. 
+
+We can also do this in PowerShell and is totally simple. I'm going to use the storage account that we created the last time we looked at PowerShell. I'm using the same variables. The commandment to switch from LRS to GRS is set AZ Storage account, resource group name, providing the resource group, the account name, which again, I'm pulling the storage account name from our variables and our SKU name, in this case, I've mainly popped in as standard GRS. I have not saved those variables as of yet. So let's do that first. Now let's go ahead and set the replication to GRS.
+One of the key things to keep in mind is when you want to move from LRS or GRS to a zone redundant storage, remember that is a manual migration.
