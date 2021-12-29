@@ -23,8 +23,7 @@ Starting off with that general-purpose v2 account. This is our basic storage acc
 If you've been around Azure for some time, you'll be familiar with the general-purpose v1 storage account. This is legacy storage, we use it for blobs, files, queues, and tables. It also supports the standard and premium tiers. And it's the only storage account that can be accessed via the classic portal as well as our everyday Azure resource manager. 
 
 Now we get into the tongue twister section of storage accounts. Our first tongue twister is BlockBlobStorage, BlockBlobStorage supports block blobs, append blobs, and page blobs. The BlockBlobStorage supports the premium performance tier only. Typical use cases for BlockBlobStorage include high transaction scenarios. 
-Our tongue-twisting storage accounts continue with BlobStorage. Just like BlockBlobStorage, BlobStorage supports block, append, and page blobs. T
-here are two differences between BlobStorage and BlockBlobStorage. Those are BlobStorage support standard tier performance only and BlobStorage supports all three access tiers, hot, cool, and archive. 
+Our tongue-twisting storage accounts continue with BlobStorage. Just like BlockBlobStorage, BlobStorage supports block, append, and page blobs. There are two differences between BlobStorage and BlockBlobStorage. Those are BlobStorage support standard tier performance only and BlobStorage supports all three access tiers, hot, cool, and archive. 
 
 And finally, we have FileStorage. We use file storage for file shares and it's only available at the premium tier level. Microsoft recommends using FileStorage for enterprise or high-performance applications. 
 
@@ -39,16 +38,31 @@ Now that we've talked about the different storage account options, let's focus o
 Let's start the hands-on portion of this course by creating a storage account, using the portal. 
 
 Click on storage account icon, if this icon is not visible to you here please write storage account on search box.
-We'll be presented with a blurb about storage accounts. Go ahead and click Create. Under project details, my subscription is already populated. Create a 
- resource group.
+We'll be presented with a blurb about storage accounts. Go ahead and click Create. Under project details, my subscription is already populated. Create a resource group.
  
 We'll provide the name of the storage account. Keep in mind that the storage account name must be lowercase and unique. 
 Select a location. 
 And then the performance tier. If you select Premium, you'll notice that when we select the account kind, we have three options (Page/blob and file shares).Premium is used for low latency/high performance applications  I will go with Standard here.
 
-And then the account kind will be a v2 general-purpose storage account. This is what Microsoft recommends. 
 The replication will be locally redundant storage or LRS. We will talk about other replication types in upcoming lessons. 
+
+Under the advanced section we can configure few options. First enable/disable secure REST API access to storage account. The secure transfer option enhances the security of your storage account by only allowing REST API operations on the storage account using HTTPs. Any requests using HTTP will be rejected when this setting is enabled.
+
+Enable infrastructure encryption
+By default, Azure encrypts storage account data at rest. Infrastructure encryption adds a second layer of encryption to your storage account’s data.
+
+Enable blob public access
+When disabled, no anonymous access to blobs within the storage account is permitted.
+
+Enable storage account key access
+When storage account key access is disabled, any requests to the account that are authorized with Shared Key, including shared access signatures (SAS), will be denied.
+
+
 And then our access tier, which will be the default of Hot. 
+
+Enable large file shares
+Provides file share support up to a maximum of 100 TiB. Large file share storage accounts do not have the ability to convert to geo-redundant storage offerings and upgrade is permanent.
+
 
 Next, we can configure networking. We can allow access from all networks, that is the default setting. From selected networks or from the private endpoint, which creates a private connection to this resource from another resource. We'll be discussing these options in a little bit more detail in the networking section. For now, I'm going to leave it as a public endpoint. 
 
