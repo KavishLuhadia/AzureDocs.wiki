@@ -11,7 +11,7 @@ Those are
 
 Depending on the storage account, you can pick the performance tier and there are two to choose from. We have a 
 1. Standard tier and these are used for blobs, files, tables, queues, and virtual machine disks. 
-2. Premium performance tiers. These are used for unmanaged virtual machine disks only. Microsoft recommends using manage virtual machine disk whenever possible. 
+2. Premium performance tiers. These are used for Page Blob, Block Blobs and File shares. Microsoft recommends using manage virtual machine disk whenever possible. 
 
 There are three access tiers. 
 1. Hot tier which is used for frequent object access and this is the default tier, it's also the most expensive tier.
@@ -35,27 +35,36 @@ Now that we've talked about the different storage account options, let's focus o
 
 3. Shared access signature. We'll use a shared access signature if we're not using the Azure active directory for access. The signature specifies the access that is allowed including restrictions.
 
-
-Create and configure storage accounts
+ # Create and configure storage accounts
 Let's start the hands-on portion of this course by creating a storage account, using the portal. 
-I've created a resource group, but you can do this when you create your storage account. It's totally up to you. From within the resource group, select Add. And then I'm going to search for the storage account. We'll be presented with a blurb about storage accounts. Go ahead and click Create. Under project details, my subscription and resource group are already populated.
+
+Click on storage account icon, if this icon is not visible to you here please write storage account on search box.
+We'll be presented with a blurb about storage accounts. Go ahead and click Create. Under project details, my subscription is already populated. Create a 
+ resource group.
  
 We'll provide the name of the storage account. Keep in mind that the storage account name must be lowercase and unique. 
 Select a location. 
-And then the performance tier. If you select Premium, you'll notice that when we select the account kind, we have four options. If I go back to Standard, the file option is now removed. Remember, you'll only select premium for virtual hard disk and for Azure files. I'm going to select Standard. 
+And then the performance tier. If you select Premium, you'll notice that when we select the account kind, we have three options (Page/blob and file shares).Premium is used for low latency/high performance applications  I will go with Standard here.
+
 And then the account kind will be a v2 general-purpose storage account. This is what Microsoft recommends. 
-The replication will be locally redundant storage or LRS.
+The replication will be locally redundant storage or LRS. We will talk about other replication types in upcoming lessons. 
 And then our access tier, which will be the default of Hot. 
 
 Next, we can configure networking. We can allow access from all networks, that is the default setting. From selected networks or from the private endpoint, which creates a private connection to this resource from another resource. We'll be discussing these options in a little bit more detail in the networking section. For now, I'm going to leave it as a public endpoint. 
+
 Moving on to advanced, and we can configure the Secure transfer required. And by default, that will be enabled. When we have this enabled the data will be transferred using HTTPS. By default, Azure storage is always encrypted. 
+
 We can allow large file shares if we'd like to do so. 
+
 Under Data protection, we can enable soft blob delete. When we enable this, we can retain the deleted blob for up to 365 days. 
+
 We can also enable versioning if we're using a supported storage account, as well as Data Lake Storage Gen2. 
+
 If we want to apply a tag to the storage account, we can do that now. 
+
 And then finally review and create. From here we can download a template for automation, and we can create the storage account. Once the storage account has been created, we can adjust some of those configuration options under Configuration, under Settings. It's also from here that we can create containers, file shares, tables, and queues. 
 
-Create a storage account using PowerShell. 
+# Create a storage account using PowerShell. 
 I like to use variables in my PowerShell scripts. It just saves me from typing things over and over again. The variables that I have for this script include our location, our resource group name, our Azure storage account name. You'll notice again that this is lowercase and I'm hoping it's unique, and our skuName. We can now go ahead and create our resource group using New-AzResourceGroup, providing the name and location for that resource group. Perfect. Once a resource group has been created, we can go ahead and create the storage account, using new New-AzStorageAccount, providing our resource group name, the name of the storage account, the location, the skuName, and the type or kind of storage. In this case, it'll be v2. As before, it will take a moment for the storage account to be created. And there we have it. Our storage account has been created. You'll notice that our access tier is hot. And that is because by default, the hot tier will be assigned. You now know how to create a storage account using the portal and PowerShell.
 
 
