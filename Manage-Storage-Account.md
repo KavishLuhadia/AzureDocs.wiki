@@ -1,4 +1,4 @@
-Welcome to the AzureDocs wiki!
+# Welcome to the AzureDocs wiki!
 
 Azure Storage 
 There are several different account types within Azure. 
@@ -68,12 +68,15 @@ And then finally review and create. From here we can download a template for aut
 I like to use variables in my PowerShell scripts. It just saves me from typing things over and over again. The variables that I have for this script include our location, our resource group name, our Azure storage account name. You'll notice again that this is lowercase and I'm hoping it's unique, and our skuName. We can now go ahead and create our resource group using New-AzResourceGroup, providing the name and location for that resource group. Perfect. Once a resource group has been created, we can go ahead and create the storage account, using new New-AzStorageAccount, providing our resource group name, the name of the storage account, the location, the skuName, and the type or kind of storage. In this case, it'll be v2. As before, it will take a moment for the storage account to be created. And there we have it. Our storage account has been created. You'll notice that our access tier is hot. And that is because by default, the hot tier will be assigned. You now know how to create a storage account using the portal and PowerShell.
 
 
-Configure network access to storage accounts
+# Configure network access to storage accounts
 
-Now that we have our storage account created let's take a look at how we can restrict access to that storage account using networking and firewalls. You will notice that in our resource group I have created two virtual networks in preparation for this demo. 
+Now that we have our storage account created let's take a look at how we can restrict access to that storage account using networking and firewalls. We can create virtual networks from Azure Portal. 
+
 One of the requirements for restricting access using networking is to enable service endpoints on the subnets. I'm going to show you how to do that in the virtual network, or you don't have to do it there, you can do it when you configure access via the storage account. I'll pop in to one of my virtual networks and then service endpoints. You'll notice I do not have any service endpoints associated with this virtual network. I'm going to go ahead and add one. Select the service, in this case, it will be storage. I don't have any policies. And now I can select one of my subnets. I'll select default. And then click add. This could take several minutes before it's available to you, keep that in mind. And that's all there is to it. That virtual network now has a service endpoint for storage. 
 
-Let's pop into the storage account. And select firewalls and virtual networks. And then selected networks. We can add an existing virtual network that will have access to the storage account, or we can create a new one. I'm going to use an existing virtual network. And the first thing you'll need to do is select your subscription. And you'll notice here that I have two subscriptions that I can choose from. Which means that I can select networks from another subscription as long as those networks belong to the same Azure active directory tenant. If you want to add a virtual network from a different tenant you'll need to do so using PowerShell, the command line interface, or Rest APIs. Then select your virtual network. And then our subnets. And as you recall when I popped into the virtual network to enable the service endpoint I selected the default subnet. I could easily select this subnet now. If I did not pop into that virtual network to enable the service endpoint I can do that from here. At this point, I will select enable. That service endpoint is now enabled but we're not done. Be sure to click add. And you can see that AZ104vnet is now associated with this storage account. If you were finished at this point you would go ahead and click save. 
+Let's pop into the storage account. And select firewalls and virtual networks. And then selected networks. We can add an existing virtual network that will have access to the storage account, or we can create a new one. I'm going to use an existing virtual network. And the first thing you'll need to do is select your subscription. You can select networks from another subscription also as long as those networks belong to the same Azure active directory tenant. If you want to add a virtual network from a different tenant you'll need to do so using PowerShell, the command line interface, or Rest APIs.
+ 
+Then select your virtual network. And then our subnets. And as you recall when I popped into the virtual network to enable the service endpoint I selected the default subnet. I could easily select this subnet now. If I did not pop into that virtual network to enable the service endpoint I can do that from here. At this point, I will select enable. That service endpoint is now enabled but we're not done. Be sure to click add. And you can see that AZ104vnet is now associated with this storage account. If you were finished at this point you would go ahead and click save. 
 
 We can also restrict access to our storage account using the firewall settings. You can add your client IP address. Or you can select an address range. Please note that only public IPs are supported here. If I pop in a private IP address we'll receive a warning. If you are using a range it must be input using CIDR notation. 
 
@@ -82,7 +85,7 @@ Microsoft does recommend that if you're allowing requests from the same Azure re
 And finally, you can include exceptions. These exceptions include allowing trusted Microsoft services to access the storage account. A Microsoft trusted service is a backup Azure monitor, site recovery, etc.
 Just be careful you don't unintentionally block access to your users, or services that need access to that storage account.
 
-Generate shared access signature
+# Generate shared access signature
 
 A Shared Access Signature is URI that allows us to control client access to our storage account. When we use a Shared Access Signature, or SAS, it means that we do not have to share the account keys and this is a Microsoft best practice. Whenever possible, use a SAS over the account keys. A SAS will allow us to 
 1. Set time limits, 
