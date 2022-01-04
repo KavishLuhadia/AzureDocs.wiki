@@ -30,9 +30,25 @@ As we just learned, the storage sync services contain a sync group, which in tur
 First, there's the Cloud endpoint. This points to the storage account and file share. The detection job is initiated every 24 hours. 
 The other component of the sync group is the Server endpoint. This points to the registered server and path. Cloud tiering is supported if the path is a non-system volume. And finally, NAS storage is not supported. These two endpoints keep in sync with the other, with the exception of the system volume information folder, which is a special folder. 
 
+
 Next, we have the registered server. This is the server that contains the share to be synced. It must have the agent installed on it. And each server can only be registered to one storage sync service. And you can't just use any server. It must be Windows Server 2012 R2 or later. I mentioned that cloud tiering is supported. Cloud tiering decreases the amount of local storage required while keeping the performance of an on-premises file server. But there were a few considerations that you need to be aware of. Any of your frequently accessed or hot files are cached locally. Because of this, free space is the amount of space that is reserved on the local system for cache files. You'll need to factor in the extra space when you're configuring your sync service. 
 
-Data deduplication and cloud tiering are supported but only on Server 2016 and 2019. It is not supported on Server 2012 R2. If you are restricted to Server 2012 R2, you can either use data duplication or cloud tiering, but not both. If you're going to back up your file share, Microsoft recommends backing up the cloud share instead of the on-premise share. If you are going to back up the on-premises server, cloud tiering should be disabled, and bare-metal backups are not supported. 
+Cloud tiering policies
+When you enable cloud tiering, there are two policies that you can set to inform Azure File Sync when to tier cool files: the volume free space policy and the date policy.
+
+Volume free space policy
+The volume free space policy tells Azure File Sync to tier cool files to the cloud when a certain amount of space is taken up on your local disk.
+
+For example, if your local disk capacity is 200 GiB and you want at least 40 GiB of your local disk capacity to always remain free, you should set the volume free space policy to 20%. Volume free space applies at the volume level rather than at the level of individual directories or server endpoints.
+
+Date policy
+With the date policy, cool files are tiered to the cloud if they haven't been accessed (that is, read or written to) for x number of days. For example, if you noticed that files that have gone more than 15 days without being accessed are typically archival files, you should set your date policy to 15 days.
+
+ Data deduplication is a process that eliminates excessive copies of data and significantly decreases storage capacity requirements.
+Data deduplication and cloud tiering are supported but only on Server 2016 and 2019.
+
+It is not supported on Server 2012 R2. If you are restricted to Server 2012 R2, you can either use data duplication or cloud tiering, but not both. If you're going to back up your file share, Microsoft recommends backing up the cloud share instead of the on-premise share. If you are going to back up the on-premises server, cloud tiering should be disabled, and bare-metal backups are not supported. 
+
 I know there are a lot of bits and pieces that we just covered that you'll need to deploy the Azure File Sync Service. But I promise you it's really not that hard, as you'll see in the upcoming lessons.
 
 # Configure an Azure File Sync service
