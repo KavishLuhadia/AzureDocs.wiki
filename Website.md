@@ -1,4 +1,4 @@
-#Azure Storage Account
+# Azure Storage Account
 You can actually go ahead and use a service known as Azure storage, where you can go out and provision an Azure storage account, please note that this is just another resource that will be deployed in your Azure account itself.
 
 Now, depending upon the type of Azure storage account you create, you can go out and get a list of services. 
