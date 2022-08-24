@@ -44,14 +44,12 @@ We will create multiple web servers that uses a load balancer that will properly
 Go to the resource.
 To my virtual machine, you have two options
 Do it directly from the IP address
-Download the RDP file and open up the RDB file to automatically connect to the virtual machine (the following steps are based on this option).
+Download the RDP file and open up the RDP file to automatically connect to the virtual machine (the following steps are based on this option).
 Click Connect, and select the option for RDP. Download the RDP file.
 Open up the RDP file and click connect.
-Try and utilize your local credentials.
-Go under More choices.
-Click Use a different account.
 Type in username (begin with a backward slash) and the password, click Okay.
 Click Yes to accept that certificate. It might take a couple of minutes for the server manager to load.
+
 
 # Setting up the Server Manager
 To add your role. You can either do it from Add roles and features or Manage (top right corner).
@@ -60,6 +58,9 @@ Select the option Add Roles and Features.
 Click Next and keep it at the default setting, role-based or feature-based installation.
 Click Next and keep Server as web01.
 Scroll down to web server IIS. Click Add the feature and click Next.
+<img width="1193" alt="webserver-3" src="https://user-images.githubusercontent.com/17949884/186461122-db5b859c-cab2-4e46-9d02-b50544b3ea2b.png">
+<img width="1013" alt="webserver-4" src="https://user-images.githubusercontent.com/17949884/186461194-2e4925d8-9e87-4841-a822-06345431b66e.png">
+
 Keep clicking Next and click Install.
 Once successfully installed, click Close.
 Go back under Tools, click Internet services IIS managerto access the installed web service.
