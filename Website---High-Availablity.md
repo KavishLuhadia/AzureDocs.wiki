@@ -57,4 +57,46 @@ The **availability set** is a strategic grouping of your virtual machine resourc
 
 2. Spread out across multiple different zones with the purpose of enabling high availability.
 
-3. When set up properly applications will continue to be accessible even after one zone fails
+3. When set up properly applications will continue to be accessible even after one zone fails.
+
+# Exercise - Creating Load Balancer
+
+**Step 1.** 
+Create VMs
+You should create 2 or more VMs having the web server running on the default port 80. The VMs will become part of the Load balancer backend pool later. It is your choice to choose the Operating System - Windows or Ubuntu.
+
+In Windows VM, the web server is IIS. Whereas, in Ubuntu VM, the popular web server is Apache. Let's look at the steps for creating each VM type - Ubuntu and Windows.
+
+1.1. Creating an Ubuntu VM with Apache pre installed
+Create a Virtual Machine with the following settings.
+<img width="1383" alt="lb1" src="https://user-images.githubusercontent.com/17949884/186485627-8c9267ab-806f-4d0a-81bb-5326ce599b47.png">
+
+<img width="736" alt="Screenshot 2022-08-24 at 18 32 55" src="https://user-images.githubusercontent.com/17949884/186485669-d0ba6e46-653f-4c62-b9d8-da80ed59fc45.png">
+
+In addition, add the following Custom data and cloud init custom data (commands) in the Advanced section, as shown in the snapshot below:
+
+#!/bin/sh
+sudo apt update
+sudo apt install apache2 -y
+sudo ufw allow 'Apache'
+sudo systemctl start apache2
+<img width="736" alt="Screenshot 2022-08-24 at 18 34 15" src="https://user-images.githubusercontent.com/17949884/186485788-37ab6612-d5b5-4d28-a4c1-f4de9405ef86.png">
+<img width="736" alt="Screenshot 2022-08-24 at 18 35 26" src="https://user-images.githubusercontent.com/17949884/186486005-b25760a9-f729-4a69-a899-ae2b2d45aeb4.png">
+
+<img width="864" alt="Screenshot 2022-08-24 at 18 36 21" src="https://user-images.githubusercontent.com/17949884/186486154-15d3c010-a171-40c0-ab5c-04e20a1cc5f9.png">
+
+On successful deployment, the next step is to RDP into the Windows VM and configure the IIS web server. If you have created two Windows VMs, then add IIS on both VMs web01lb and web02lb and create an index.html. This was covered in the previous exercise Exercise: Create a VM with IIS.
+
+For web01lb, edit the text to say,
+This page is being served by web01lb
+
+For web02lb, edit the text to say,
+This page is being served by web02lb
+
+Step 2. Create a Load Balancer
+Once you have individual VMs ready with web servers, now it's time to set up a Load Balancer. Use the following configuration to set up the Load Balancer in the existing virtual network in which VMs are running.
+
+Instance details
+<img width="864" alt="Screenshot 2022-08-24 at 18 37 51" src="https://user-images.githubusercontent.com/17949884/186486387-8edea043-16e2-4f36-89aa-bcaaa0149006.png">
+
+
