@@ -1,8 +1,10 @@
 
 **High availability** (HA) allows the capabilities of the Azure resources to be accessible during multiple different scenarios:
 
-Scheduled/Unscheduled Maintenance
-Natural Disaster
+1. Scheduled/Unscheduled Maintenance
+
+2. Natural Disaster
+
 To implement High Availability, we can use different tools including:
 
 **Availability Zones**: Instead of having the virtual machines on different physical machines within the same datacenter, the virtual machine will be logically organized across different physical devices, across multiple different data centers.
@@ -28,3 +30,15 @@ There are different load balancers, including:
 
 Load balancers have a lot of value and a lot of different uses. Make sure that you choose the one that's most applicable to your specific scenario. And of course, you can use a combination of the different load balancers.
 
+# Scalability
+**VM scale sets ** is a service that combines a group of VMs to be run as a single unit
+
+1. It provides high availability by creating and managing identical virtual machines.
+2. Use load balancing and auto-scale to keep up with the application data within the VM.
+3. Accessible after increasing amount of resource usage.
+
+**Advantage of VM scale sets includes:**
+
+1. Maintains high availability and application resiliency.
+
+2. Applications can automatically scale as the resource usage changes.
