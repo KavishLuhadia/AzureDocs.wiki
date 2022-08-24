@@ -1,22 +1,23 @@
-Zones and Domains
-High availability (HA) allows the capabilities of the Azure resources to be accessible during multiple different scenarios:
+
+**High availability** (HA) allows the capabilities of the Azure resources to be accessible during multiple different scenarios:
 
 Scheduled/Unscheduled Maintenance
 Natural Disaster
 To implement High Availability, we can use different tools including:
 
-Availability Zones: Instead of having the virtual machines on different physical machines within the same datacenter, the virtual machine will be logically organized across different physical devices, across multiple different data centers.
+**Availability Zones**: Instead of having the virtual machines on different physical machines within the same datacenter, the virtual machine will be logically organized across different physical devices, across multiple different data centers.
 VM Scale Sets
-Availability Sets: By default, you'll have two fault domains and five update domains.
+**Availability Sets**: By default, you'll have two fault domains and five update domains.
 Fault domain: allows Azure to automatically failover the virtual machines, different physical hosts
 Update domain: instances in which there is either scheduled or unscheduled maintenance
-Load Balancer: have resources in different regions to mitigate potential natural disasters in an entire region.
-Load Balancing
+**Load Balancer**: have resources in different regions to mitigate potential natural disasters in an entire region.
+
+# Load Balancing
 There are different load balancers, including:
 
-Application Gateway: it is a little bit more advanced than the standard Azure Load Balancer. With the application gateway, it makes routing based on other or additional attributes outside of just the HTTP request. Through the application gateway, you can route based off on a specific URL as opposed to just the virtual machine
-Front Door: it will handle the encryption as well as the decryption request
-Azure Load Balancer: to evenly distribute the traffic amongst multiple different virtual machines
-Traffic Manager: it is like a DNS based load balancer that allows you to distribute traffic for your application across the global Azure region
+**Application Gateway**: it is a little bit more advanced than the standard Azure Load Balancer. With the application gateway, it makes routing based on other or additional attributes outside of just the HTTP request. Through the application gateway, you can route based off on a specific URL as opposed to just the virtual machine
+**Front Door**: it will handle the encryption as well as the decryption request
+**Azure Load Balancer**: to evenly distribute the traffic amongst multiple different virtual machines
+**Traffic Manager**: it is like a DNS based load balancer that allows you to distribute traffic for your application across the global Azure region
 Load balancers have a lot of value and a lot of different uses. Make sure that you choose the one that's most applicable to your specific scenario. And of course, you can use a combination of the different load balancers.
 
