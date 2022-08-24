@@ -58,8 +58,10 @@ Select the option Add Roles and Features.
 Click Next and keep it at the default setting, role-based or feature-based installation.
 Click Next and keep Server as web01.
 Scroll down to web server IIS. Click Add the feature and click Next.
-<img width="1193" alt="webserver-3" src="https://user-images.githubusercontent.com/17949884/186461122-db5b859c-cab2-4e46-9d02-b50544b3ea2b.png">
 <img width="1013" alt="webserver-4" src="https://user-images.githubusercontent.com/17949884/186461194-2e4925d8-9e87-4841-a822-06345431b66e.png">
+
+<img width="1193" alt="webserver-3" src="https://user-images.githubusercontent.com/17949884/186461122-db5b859c-cab2-4e46-9d02-b50544b3ea2b.png">
+
 
 Keep clicking Next and click Install.
 Once successfully installed, click Close.
