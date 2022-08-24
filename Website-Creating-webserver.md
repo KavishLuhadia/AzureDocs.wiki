@@ -12,7 +12,7 @@ Database Servers - provides database services to other web applications, web ser
 
 Email Servers - handles the delivery of email through a network with email software.
 
-#How to create a Virtual Machine
+# How to create a Virtual Machine
 
 Under Azure services, we'll see the virtual machines.
 Remember, there are multiple different ways to search virtual machines, just in case for whatever reason, something changes within the Azure portal.
@@ -36,7 +36,7 @@ After passing the validation test, hit Create.
 We will create multiple web servers that uses a load balancer that will properly distribute traffic to each web server. Additionally, should one of usage of the VM's exceed the predetermined threshold (i.e., CPU over 90%), additional VMs will automatically be added to accommodate the resource usage.
 
 
-Connecting to the Virtual Machine
+# Connecting to the Virtual Machine
 Go to the resource.
 To my virtual machine, you have two options
 Do it directly from the IP address
@@ -48,7 +48,8 @@ Go under More choices.
 Click Use a different account.
 Type in username (begin with a backward slash) and the password, click Okay.
 Click Yes to accept that certificate. It might take a couple of minutes for the server manager to load.
-Setting up the Server Manager
+
+# Setting up the Server Manager
 To add your role. You can either do it from Add roles and features or Manage (top right corner).
 
 Select the option Add Roles and Features.
@@ -59,13 +60,13 @@ Keep clicking Next and click Install.
 Once successfully installed, click Close.
 Go back under Tools, click Internet services IIS managerto access the installed web service.
 To add a custom page, right-click Sites, and then switch over to content view, under my website.
-Publishing a Custom Web Page
+# Publishing a Custom Web Page
 Access the file explorer, and navigate to the directory that has your web content. From there, click PC, click Windows, click Inetpub, click wwwroot.
 Right-click in the empty area, and create a new text file.
 Type in "welcome to my first webpage" as an example.
 Click File, Choose Save As "index.html", and click Save.
-To see the webpage
 
+# To see the webpage
 Go back to my portal, and click Home, Click Virtual machines under Azure services.
 Select the virtual machine web01.
 Under networking, click Add an inbound port rule.
@@ -77,13 +78,4 @@ Leave the Protocol as "any" and the Action as "allow".
 Your priority numbers are going to be the opposite, so the lower the number, the higher priority. Enter "HTTP access" below Name
 Click Add.
 Then you will receive a notification showing it was successfully created, which completes the setup of a web server on our virtual machine.
-After a web server is created it will need to be connected back defining the Networking prefeerences and using the Server Manager. And if everything is properly set up, the test web page will render.
-
-Microsoft Learn Resources
-[Creating a website with virtual machines](https://docs.microsoft.com/en-us/learn/paths/deploy-a-website-with-azure-virtual-machines/?WT.mc_id=udacity_learn-wwl)
-Learn how to create, configure, and manage virtual machines on Linux and Windows that host web apps.
-[Creating an SQL Server on Azure VM](https://azure.microsoft.com/en-us/free/sql-on-azure/?WT.mc_id=udacity_learn-wwl)
-Learn how to take advantage of cost savings, operating system choice, cloud flexibility, access to database-optimized VMs, hybrid connectivity, and security and compliance.
-[Documentation for settings and configuration](https://docs.microsoft.com/en-us/azure/azure-sql/virtual-machines/?WT.mc_id=udacity_learn-wwl)
-Find concepts, quickstarts, tutorials, and samples for SQL Server installed to Azure virtual machines, both Windows and Linux.
-;
+After a web server is created it will need to be connected back defining the Networking preferences and using the Server Manager. And if everything is properly set up, the test web page will render.
