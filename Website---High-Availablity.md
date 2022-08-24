@@ -6,10 +6,13 @@ Natural Disaster
 To implement High Availability, we can use different tools including:
 
 **Availability Zones**: Instead of having the virtual machines on different physical machines within the same datacenter, the virtual machine will be logically organized across different physical devices, across multiple different data centers.
-VM Scale Sets
+
+**VM Scale Sets**
+
 **Availability Sets**: By default, you'll have two fault domains and five update domains.
 Fault domain: allows Azure to automatically failover the virtual machines, different physical hosts
 Update domain: instances in which there is either scheduled or unscheduled maintenance
+
 **Load Balancer**: have resources in different regions to mitigate potential natural disasters in an entire region.
 
 # Load Balancing
