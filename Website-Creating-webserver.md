@@ -63,13 +63,20 @@ Scroll down to web server IIS. Click Add the feature and click Next.
 
 Keep clicking Next and click Install.
 Once successfully installed, click Close.
-Go back under Tools, click Internet services IIS managerto access the installed web service.
+Go back under Tools, click Internet services IIS manager to access the installed web service.
 To add a custom page, right-click Sites, and then switch over to content view, under my website.
+
+
+<img width="1383" alt="Screenshot 2022-08-24 at 17 41 36" src="https://user-images.githubusercontent.com/17949884/186479190-f558461c-45d9-4ff2-b225-623231fc1efe.png">
+<img width="1383" alt="webserver-5" src="https://user-images.githubusercontent.com/17949884/186478987-9237d1b0-deec-4ccc-851e-a65bb5500e76.png">
+
 # Publishing a Custom Web Page
 Access the file explorer, and navigate to the directory that has your web content. From there, click PC, click Windows, click Inetpub, click wwwroot.
 Right-click in the empty area, and create a new text file.
 Type in "welcome to my first webpage" as an example.
 Click File, Choose Save As "index.html", and click Save.
+
+<img width="1383" alt="webserver-6" src="https://user-images.githubusercontent.com/17949884/186478814-826c64bc-6bbd-4b8f-9706-45149ec4e6cb.png">
 
 # To see the webpage
 Go back to my portal, and click Home, Click Virtual machines under Azure services.
@@ -82,5 +89,9 @@ Enter "80, 443" below Destination port ranges.
 Leave the Protocol as "any" and the Action as "allow".
 Your priority numbers are going to be the opposite, so the lower the number, the higher priority. Enter "HTTP access" below Name
 Click Add.
+<img width="1383" alt="webserver-7" src="https://user-images.githubusercontent.com/17949884/186478004-61da1af8-3bcc-4c1d-ae96-117ebc71072b.png">
+
 Then you will receive a notification showing it was successfully created, which completes the setup of a web server on our virtual machine.
 After a web server is created it will need to be connected back defining the Networking preferences and using the Server Manager. And if everything is properly set up, the test web page will render.
+<img width="1383" alt="webserver-8" src="https://user-images.githubusercontent.com/17949884/186478278-9f0ba4a9-59b8-40e6-8d93-6c9c9c437dc3.png">
+
