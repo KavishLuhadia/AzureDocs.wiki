@@ -24,7 +24,7 @@ Put in my virtual machine name. (eg. web01).
 Fill in the region(eg. West Europe).
 For the availability options, you can keep it for no redundancy at this moment.
 
-<img width="849" alt="Webserver-1" src="https://user-images.githubusercontent.com/17949884/186454572-8693e259-7ab2-429c-bffe-f0a49560012f.png">
+<img width="849" alt="Webserver-2" src="https://user-images.githubusercontent.com/17949884/186454659-cf855563-6ceb-427c-ba9a-06e10b361e5f.png">
 
 Select my image (eg. Windows Server 2019 Datacenter Generation 2).
 For the virtual machine sizes, leave it at the default.
@@ -34,7 +34,7 @@ Integrating the Virtual Machine with Your Network Security Group
 Now it has the inbound ports. By default, allow selected ports keep it as RDP for now.
 The licensing will probably be only applicable if you have this special Windows license.
 Click "Review and Create".
-<img width="849" alt="Webserver-2" src="https://user-images.githubusercontent.com/17949884/186454659-cf855563-6ceb-427c-ba9a-06e10b361e5f.png">
+<img width="849" alt="Webserver-1" src="https://user-images.githubusercontent.com/17949884/186454572-8693e259-7ab2-429c-bffe-f0a49560012f.png">
 
 After passing the validation test, hit Create.
 We will create multiple web servers that uses a load balancer that will properly distribute traffic to each web server. Additionally, should one of usage of the VM's exceed the predetermined threshold (i.e., CPU over 90%), additional VMs will automatically be added to accommodate the resource usage.
