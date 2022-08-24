@@ -31,7 +31,7 @@ There are different load balancers, including:
 Load balancers have a lot of value and a lot of different uses. Make sure that you choose the one that's most applicable to your specific scenario. And of course, you can use a combination of the different load balancers.
 
 # Scalability
-**VM scale sets ** is a service that combines a group of VMs to be run as a single unit
+**VM scale sets** is a service that combines a group of VMs to be run as a single unit
 
 1. It provides high availability by creating and managing identical virtual machines.
 2. Use load balancing and auto-scale to keep up with the application data within the VM.
@@ -42,3 +42,19 @@ Load balancers have a lot of value and a lot of different uses. Make sure that y
 1. Maintains high availability and application resiliency.
 
 2. Applications can automatically scale as the resource usage changes.
+
+# Summary
+The **availability set** is a strategic grouping of your virtual machine resources to ensure that there's no single point of failure within the data center.
+
+1. May not be protected if the entire data center goes down.
+2. Contains the update domains and the fault domains (both of their amounts are configurable)
+3. You need at least 2 virtual machines in the availability set
+4. 99.95% SLA
+
+**The availability zone**
+
+1. Provides unique physical locations within an Azure region.
+
+2. Spread out across multiple different zones with the purpose of enabling high availability.
+
+3. When set up properly applications will continue to be accessible even after one zone fails
