@@ -1,4 +1,4 @@
-#Creating web servers
+# Creating web servers
 
 Creating web servers will be one of the first steps to high availability through redundancies.
 
