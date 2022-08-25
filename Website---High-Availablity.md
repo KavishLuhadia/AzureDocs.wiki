@@ -71,7 +71,9 @@ In Windows VM, the web server is IIS. Whereas, in Ubuntu VM, the popular web ser
 Create a Virtual Machine with the following settings.
 
 <img width="947" alt="Screenshot 2022-08-24 at 18 31 48" src="https://user-images.githubusercontent.com/17949884/186597591-15068160-cddb-4613-a15c-29191c68b243.png">
+
 <img width="1349" alt="lb5" src="https://user-images.githubusercontent.com/17949884/186606178-2300cfd4-b761-4f43-80e8-9dc8a8a6ce5c.png">
+
 <img width="1349" alt="lb6" src="https://user-images.githubusercontent.com/17949884/186606210-f4b1d82d-38fa-4dcb-81b3-af64824edfba.png">
 
 
@@ -112,6 +114,9 @@ Instance details
 <img width="965" alt="Screenshot 2022-08-25 at 08 50 02" src="https://user-images.githubusercontent.com/17949884/186607002-66dc0925-57fb-4149-9988-f7b44d772590.png">
 
 <img width="1325" alt="lb11" src="https://user-images.githubusercontent.com/17949884/186607219-2d2b91cb-5c16-4fea-80c5-90f3414221e7.png">
+
+
+<img width="965" alt="Screenshot 2022-08-25 at 08 56 16" src="https://user-images.githubusercontent.com/17949884/186608525-a6bb5112-84e9-4658-9882-867cf0233087.png">
 
 <img width="1325" alt="lb12" src="https://user-images.githubusercontent.com/17949884/186607297-70f81fd4-cea9-4543-b72c-d6642e4b8050.png">
 
