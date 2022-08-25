@@ -120,9 +120,6 @@ Instance details
 
 <img width="1325" alt="lb12" src="https://user-images.githubusercontent.com/17949884/186607297-70f81fd4-cea9-4543-b72c-d6642e4b8050.png">
 
-
-<img width="841" alt="lb12 2" src="https://user-images.githubusercontent.com/17949884/186607382-ab609375-a4ad-4504-9d92-79c751ce9d94.png">
-
 <img width="729" alt="lb13" src="https://user-images.githubusercontent.com/17949884/186607443-7180f555-0208-4545-be59-9022948ec443.png">
 
 
