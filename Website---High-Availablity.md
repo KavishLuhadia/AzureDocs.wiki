@@ -61,6 +61,14 @@ The **availability set** is a strategic grouping of your virtual machine resourc
 
 # Exercise - Creating Load Balancer
 
+**High level steps**
+Set up a new Virtual Network
+Set up a Load Balancer and its public IP.
+Create a backend pool comprising of two VMs.
+Ensure that the Newtork security group of the VMs allow the inbound traffic on port 80.
+For the Load Balancer, set up the Load balancing rule and the Health probe.
+Individually log into both the VMs, and configure the IIS web server.
+
 **Step 1.** 
 Create VMs
 You should create 2 or more VMs having the web server running on the default port 80. The VMs will become part of the Load balancer backend pool later. It is your choice to choose the Operating System - Windows or Ubuntu.
