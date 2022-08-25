@@ -69,7 +69,7 @@ In Windows VM, the web server is IIS. Whereas, in Ubuntu VM, the popular web ser
 
 1.1. Creating an Ubuntu VM with Apache pre installed
 Create a Virtual Machine with the following settings.
-<img width="1383" alt="lb1" src="https://user-images.githubusercontent.com/17949884/186485627-8c9267ab-806f-4d0a-81bb-5326ce599b47.png">
+<img width="947" alt="Screenshot 2022-08-24 at 18 31 48" src="https://user-images.githubusercontent.com/17949884/186597591-15068160-cddb-4613-a15c-29191c68b243.png">
 
 <img width="736" alt="Screenshot 2022-08-24 at 18 32 55" src="https://user-images.githubusercontent.com/17949884/186485669-d0ba6e46-653f-4c62-b9d8-da80ed59fc45.png">
 
