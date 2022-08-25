@@ -104,18 +104,23 @@ Instance details
 <img width="864" alt="Screenshot 2022-08-24 at 18 37 51" src="https://user-images.githubusercontent.com/17949884/186486387-8edea043-16e2-4f36-89aa-bcaaa0149006.png">
 
 <img width="1349" alt="lb9" src="https://user-images.githubusercontent.com/17949884/186606376-324779a6-30a3-4770-9e77-5a312a4a7dcd.png">
+
 <img width="965" alt="lb14" src="https://user-images.githubusercontent.com/17949884/186606741-cfc7a609-b095-4981-ba2a-ba4341595060.png">
+
 <img width="1349" alt="lb10" src="https://user-images.githubusercontent.com/17949884/186606855-e102a2de-34be-4b1d-a2db-92c22ac0fd57.png">
+
 <img width="965" alt="Screenshot 2022-08-25 at 08 50 02" src="https://user-images.githubusercontent.com/17949884/186607002-66dc0925-57fb-4149-9988-f7b44d772590.png">
+
 <img width="1325" alt="lb11" src="https://user-images.githubusercontent.com/17949884/186607219-2d2b91cb-5c16-4fea-80c5-90f3414221e7.png">
+
 <img width="1325" alt="lb12" src="https://user-images.githubusercontent.com/17949884/186607297-70f81fd4-cea9-4543-b72c-d6642e4b8050.png">
 
 
 <img width="841" alt="lb12 2" src="https://user-images.githubusercontent.com/17949884/186607382-ab609375-a4ad-4504-9d92-79c751ce9d94.png">
+
 <img width="729" alt="lb13" src="https://user-images.githubusercontent.com/17949884/186607443-7180f555-0208-4545-be59-9022948ec443.png">
 
 
 
 
-<img width="965" alt="lb14" src="https://user-images.githubusercontent.com/17949884/186607483-923b8d34-063a-4ff0-8d3f-8575fb1272f5.png">
 
