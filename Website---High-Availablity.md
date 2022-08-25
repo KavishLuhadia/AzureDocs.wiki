@@ -69,7 +69,11 @@ In Windows VM, the web server is IIS. Whereas, in Ubuntu VM, the popular web ser
 
 1.1. Creating an Ubuntu VM with Apache pre installed
 Create a Virtual Machine with the following settings.
+
 <img width="947" alt="Screenshot 2022-08-24 at 18 31 48" src="https://user-images.githubusercontent.com/17949884/186597591-15068160-cddb-4613-a15c-29191c68b243.png">
+<img width="1349" alt="lb5" src="https://user-images.githubusercontent.com/17949884/186606178-2300cfd4-b761-4f43-80e8-9dc8a8a6ce5c.png">
+<img width="1349" alt="lb6" src="https://user-images.githubusercontent.com/17949884/186606210-f4b1d82d-38fa-4dcb-81b3-af64824edfba.png">
+
 
 <img width="736" alt="Screenshot 2022-08-24 at 18 32 55" src="https://user-images.githubusercontent.com/17949884/186485669-d0ba6e46-653f-4c62-b9d8-da80ed59fc45.png">
 
@@ -99,4 +103,19 @@ Once you have individual VMs ready with web servers, now it's time to set up a L
 Instance details
 <img width="864" alt="Screenshot 2022-08-24 at 18 37 51" src="https://user-images.githubusercontent.com/17949884/186486387-8edea043-16e2-4f36-89aa-bcaaa0149006.png">
 
+<img width="1349" alt="lb9" src="https://user-images.githubusercontent.com/17949884/186606376-324779a6-30a3-4770-9e77-5a312a4a7dcd.png">
+<img width="965" alt="lb14" src="https://user-images.githubusercontent.com/17949884/186606741-cfc7a609-b095-4981-ba2a-ba4341595060.png">
+<img width="1349" alt="lb10" src="https://user-images.githubusercontent.com/17949884/186606855-e102a2de-34be-4b1d-a2db-92c22ac0fd57.png">
+<img width="965" alt="Screenshot 2022-08-25 at 08 50 02" src="https://user-images.githubusercontent.com/17949884/186607002-66dc0925-57fb-4149-9988-f7b44d772590.png">
+<img width="1325" alt="lb11" src="https://user-images.githubusercontent.com/17949884/186607219-2d2b91cb-5c16-4fea-80c5-90f3414221e7.png">
+<img width="1325" alt="lb12" src="https://user-images.githubusercontent.com/17949884/186607297-70f81fd4-cea9-4543-b72c-d6642e4b8050.png">
+
+
+<img width="841" alt="lb12 2" src="https://user-images.githubusercontent.com/17949884/186607382-ab609375-a4ad-4504-9d92-79c751ce9d94.png">
+<img width="729" alt="lb13" src="https://user-images.githubusercontent.com/17949884/186607443-7180f555-0208-4545-be59-9022948ec443.png">
+
+
+
+
+<img width="965" alt="lb14" src="https://user-images.githubusercontent.com/17949884/186607483-923b8d34-063a-4ff0-8d3f-8575fb1272f5.png">
 
