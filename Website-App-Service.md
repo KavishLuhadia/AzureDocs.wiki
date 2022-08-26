@@ -21,3 +21,5 @@ Search and open the Azure SQL service. You have to create a SQL database with th
 <img width="1136" alt="Screenshot 2022-08-26 at 07 08 19" src="https://user-images.githubusercontent.com/17949884/186838374-59b64ab7-8428-4543-98bb-a7e96cac5007.png">
 
 
+<img width="1227" alt="Screenshot 2022-08-26 at 07 21 07" src="https://user-images.githubusercontent.com/17949884/186838554-34da55a0-ff5b-4f0b-805c-21e5db9f5d84.png">
+
