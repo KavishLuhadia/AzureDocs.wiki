@@ -58,5 +58,18 @@ There is actually a limitation on this edit option over here. So if your file is
 
 One of the biggest aspects that you have seen basically in Storage accounts, you don't have to worry about the storage. The underlying storage, which is used for storing your files, is completely managed by this storage service. You don't have to worry about how much storage to allocate over here.
 
+# Other Aspects of Object
+Now, in the last section, we had seen how to upload a set of blobs onto the storage account and how can we access blobs . now,  Just a couple of more aspects when it comes to the objects itself
+Now, when you don't need an object, you can go ahead and choose the object and you can go ahead and hit on delete.
 
+Next, if you want to go ahead and upload a blob or create basically a blob, with in a folder. so in general-purpose V2 storage account, you can see everything is within the root of the container itself. But maybe you want to go ahead and just create a folder and within the folder you want to go out and upload the blob.
 
+Now, if you want to have proper folders and if you want to go out and have access control at the folder level, there is another type of storage account that you can create, and that is known as a **Data Lake Gen 2** storage account. If you go out and create an Azure data lake Gen 2 storage account over there, you will actually see an option to go out and create a folder because the way that is structured is a little bit different.
+
+But if you want to go out and create a folder for blob in general-purpose V2 storage account. What you can do is that you can go out and hit on the upload button, just select the file, the file from your local system. If you scroll down, you have something known as upload to folder. So over here You can go out and just create a folder name or give a folder name and hit on upload.
+
+# Blob Service Use Case
+Now, we have seen the blob service which is available for Azure storage accounts, now as an architect because you are going ahead and tackling different situations. I'll give you one of the most simplest use case when it comes to using the blob service. So we have seen that in the blob service, you can actually go out and start uploading your files. These files are basically known, as objects. Now, let's say that a company has a Web application. Users are using this Web application to, let's say, go ahead and upload videos. now instead of storing those videos on, let's say the machine, which is actually hosting the application, in order to go ahead and isolate the storage layer of these videos and your application, you can actually go ahead and create a container in a storage account and the application can actually go out and store the videos in the particular container. There are software development kits which are available. So, for example, if you have a dot net based application, that software development kit can actually interact with Azure storage account.
+So we have seen working with Azure storage accounts from the Azure portal but there are various other ways, you can actually go out and interact with Azure services, so you could have a dot net program in place which could go in and interact with containers. It can go and actually upload files on to the blob service. So instead of actually storing the videos, as I said locally on the machine, hosting the application, you can go out and make use of storage accounts and store everything in the container.
+Remember, each video gets a unique URL and basically now you have a clear isolation between the application and the storage account layer that's hosting the videos.
+So this is a very simplistic use case scenario on where you can actually go and use the blob service
