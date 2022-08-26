@@ -220,3 +220,9 @@ I only have the price. So let me go ahead and enter 100 over here. I don't need 
 So even though it looks like or has that normal table like design over here, in the end, everything is basically a key value pair that is stored in the table service.
 
 If you go out and hit on query over here, you can go out and basically Query based on the partition key or even the row key, if you don't want the partition key and if you go out and just run the query you'll go out and find the rows which basically or the entity was basically mapped onto the partition key of AZ-104. Right. So in this chapter giving a very simple example when it comes to the table service.
+
+
+
+I quickly want to go through what are the different ways we can go ahead and actually authorize onto Azure storage accounts. So earlier on, we had seen how we could give public access on to the blob's, which was available in the blob service.
+
+From Azure storage explorer, we had seen how to basically add an Azure account and basically get access on to all of the services available in an Azure storage account, but there are different ways we can actually go ahead and authorize maybe a user or an application on to the use of Azure storage accounts. so we can go ahead and make use of access keys, shared access signatures and Azure active directory.
