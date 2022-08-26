@@ -72,4 +72,73 @@ But if you want to go out and create a folder for blob in general-purpose V2 sto
 Now, we have seen the blob service which is available for Azure storage accounts, now as an architect because you are going ahead and tackling different situations. I'll give you one of the most simplest use case when it comes to using the blob service. So we have seen that in the blob service, you can actually go out and start uploading your files. These files are basically known, as objects. Now, let's say that a company has a Web application. Users are using this Web application to, let's say, go ahead and upload videos. now instead of storing those videos on, let's say the machine, which is actually hosting the application, in order to go ahead and isolate the storage layer of these videos and your application, you can actually go ahead and create a container in a storage account and the application can actually go out and store the videos in the particular container. There are software development kits which are available. So, for example, if you have a dot net based application, that software development kit can actually interact with Azure storage account.
 So we have seen working with Azure storage accounts from the Azure portal but there are various other ways, you can actually go out and interact with Azure services, so you could have a dot net program in place which could go in and interact with containers. It can go and actually upload files on to the blob service. So instead of actually storing the videos, as I said locally on the machine, hosting the application, you can go out and make use of storage accounts and store everything in the container.
 Remember, each video gets a unique URL and basically now you have a clear isolation between the application and the storage account layer that's hosting the videos.
-So this is a very simplistic use case scenario on where you can actually go and use the blob service
+So this is a very simplistic use case scenario on where you can actually go and use the blob service.
+
+# Azure File Service
+Now, in this section, we are going to go ahead and look at the file service, which is available in Azure storage accounts. Now using the file service again, you can go ahead and store files in Azure storage accounts. But over here instead of actually storing them in containers, as blob's, as objects, they are stored, as Normal files within a file share. This file share then can be accessed by multiple users.
+
+It's just like a share in which you want to share files across multiple users or multiple virtual machines. So virtual machines or your workstation can go ahead and map a drive on to the files share and access it.
+
+You will access file share via these server message block (SMB) protocol.
+
+Right, so early on, we had looked at the blob service in our storage accounts.
+
+Now let me go back onto our storage account. over here
+
+go on to overview for your storage account, if you go out and scroll down, you can go on to file shares. let's go ahead and click on file shares and over here
+
+Let's create a new file share.
+
+Now, give a name for the file share and you can also go ahead and set a maximum quota for a file share. So normally in organizations, when they go in and actually create file shares even there, they also have some sort of quota to ensure that the file share doesn't go beyond a maximum threshold that has been set.
+
+We can go on to the file share. You can go ahead and add directory, so this behaving as a regular file system wherein you can go ahead and add directory and upload files.
+
+Let's upload a file. Select a file which I have on my local system and hit on upload. I can also go ahead and add a new directory.
+
+If I click on the file so you can see that we don't have all of the aspects which were given to us when we were uploading objects onto the blob service. Yes, we do have a URL for the file. Now, let me go ahead and copy the URL and let's see what happens. So, over here, it's giving us an error, so it's saying invalid header value, etc
+
+Now, the main reason for this is because I said this is a different way in which you access the files so you don't access the files via the browser
+
+Over here, you basically use that SMB protocol. Basically, you map a drive on to that file share and then you can actually go ahead and basically access the files.
+
+So let's see how we can do this.
+
+So if I go back onto our file share, over here you can see, you have a connect button. Let me go ahead and click on the Connect button. Now, over here it's telling you how you can actually go ahead and connect on to the file share. You can connect to this file share. If you are on a Windows platform, a linux platform or a Mac OS platform, you can go on to your relevant platform over here and then see how you can map a drive.
+
+So if I go on to windows, over here, you can actually go ahead and copy this entire script over here. Now, open power shell on my local system and just right click on my mouse so that it goes ahead and copy that entire code and press on enter.
+
+So now this code has the required credential to go ahead and use power shell to now map a drive that is Z drive on my local system.
+
+On to that particular file share, so actually you can see it's using an access key, which we'll discuss a bit later on, on authorizing itself to go ahead and use the file service in our storage account. So what has this power shell script actually done? so if I go ahead and open up Windows Explorer on my local system over here now you can see that I have a new network location in place.
+
+So if I go onto it, so I am now connected on to my file share from my local system as a Z drive. And over here I can see the files that I have in my file share. I can also go ahead and create a new file over here itself.
+
+So now you can have multiple machines actually connect using that same Power shell script on to this particular file share.
+That's the entire purpose of the file share.
+
+You have multiple users who can basically upload files onto the file share or you can have multiple machines that could go out and use the files in this file share. Now, if you're not able to connect on to the file share.
+One of the main reasons could be that you might be having a firewall an anti virus system, maybe on your local system that might be prohibiting the connection from the local system on to the Azure storage account.
+So the file service actually listens on port 445. So maybe your firewall will not allow traffic on to this particular number.
+
+So this is one issue that you can face. now if you want to go ahead and use a more simplistic way, you don't want to go in and use power shell to actually connect onto this file share. So there is another way if you're on a Windows system. So if I go onto the PC, let me go out and
+Right Click and let me go and disconnect this particular network location. So over here if I go on to a computer, I can go out and map a network drive.
+
+I can choose the same drive letter.
+
+What is the name of the folder that I need to give?
+
+So if you go back onto your file share, if you go out and hit on connect, so let me go and just copy this on to the clipboard, let me copy it onto the notepad file. So this is what we need to connect to.
+
+So over here let me go out and put it as the folder. I'll go ahead and remove this reconnect at Sign in. Now we need to ensure that we authorize ourselves to use this particular file share.
+
+We can use - connect using different credentials hit on finish.
+
+
+
+So where do we get user and password from?
+
+So going back onto our notepad file over here, it is going to go ahead and use the user of Azure slash new store. And over here we have basically the password. So I need to go out and copy this.
+
+And now we are connected on to the File share, so over here just showing you how you can connect onto the file share from Windows Explorer.
+
+So I've shown you how we can use the file service, which is available in Azure
