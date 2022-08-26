@@ -2,7 +2,7 @@ Creating the third-party [DNN app as an Azure](https://www.andrewhoefling.com/Bl
 
 Step 1. 
 
-** Azure SQL database**
+**Azure SQL database**
 
 Search and open the Azure SQL service. You have to create a SQL database with the following configuration
 
