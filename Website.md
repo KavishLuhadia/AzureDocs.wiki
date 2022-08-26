@@ -141,4 +141,82 @@ So going back onto our notepad file over here, it is going to go ahead and use t
 
 And now we are connected on to the File share, so over here just showing you how you can connect onto the file share from Windows Explorer.
 
-So I've shown you how we can use the file service, which is available in Azure
+So I've shown you how we can use the file service, which is available in Azure.
+
+# Azure Table Service
+
+Now, in this chapter, I want to go through the table service which is available as part of Azure storage accounts.
+
+Now, over here I'm showing you an example, wherein you could be having an application that is actually storing data, as tables in a sql database.
+
+Now, you could also go out and store data in tables using the table service. But in the table service, this is basically a no sql data store.
+
+So if you look at a sql based database, you basically store data in tables that can be queried via a sql language. So over here just giving an example, if you had data stored in a sql database, you might have data stored in Table, let's say, about courses, so you could have a course table and people are placing orders for a particular course
+You might have a different table in place to store the order information. So over here you have the different columns, the course ID, the Course name and price and over here You have the different data rows. Same thing goes for the orders table.
+
+Now in a no sql data store, When it comes to the table service over here, everything is stored, as an entity. So even though in the end you are looking at it as a table. Still over here, as part of the no sql design architecture, it is not stored based on any predefined schema.
+
+So what do we mean by predefined schema? So for this particular table over here, you can see that you have a schema when it comes to what are the column names and each column might have a data type. No sql Data Store, follows a schema less design. It makes the storage of data much more flexible.
+
+If you want structured data to be stored, then, yes, you will go ahead and use a sql DataStore. A no SQL data store, is also structured in its own nature, but again, over here, because you have a schema less design, you can actually go out and play around with how the data will actually be stored.
+
+So I'm giving an example of two entities that can be stored in the table service over here. The first entity also has course information, but along with the course information, it also has the order information as well. So everything is stored, as one item or one entity over here.
+
+The advantage of this is that if you want to go ahead and pull up all the information about the course the orders and the customer, you just have to go ahead and query on one entity.
+
+Whereas if it came in a sql based database, you might need to go out and perform joins on multiple tables in order to get this information.
+
+There are pros and cons of both a seql and a no sql datastore, based on your requirements, you have to go out and decide what is the best option for you when it comes to the underlying datastore.
+
+Over here in the second entity you can see that I only have information about the course and where you have the schema less design, that you don't need to have all of the information that needs to be the same as item or entity No. 1
+
+In the entity, in the table service Everything is a name value pair. So, for example, in the course ID this is the name and this is the value. over here you have the course name and the value. Everything is basically stored as a name value pair
+
+Now, when you go out and actually, again, use a table service, a couple of more aspects. So when you store an entity, each entity basically has something known, as a partition key and a row key. The partition key is used to go out and define the partition to store the entities.
+
+And the row helps to uniquely identify an entity within the partition. Now, the entire idea of having partitions in a data store is to efficiently store the data. Sometimes companies have applications that might store millions and millions of items or records within a particular data store, and when it comes to finding an item within those millions of items, it can be a challenge for the underlying database engine to find that particular item. That's where you have this partition concept in place. By storing data in multiple partitions, you can actually go out and refine the search for an item based on a particular partition.
+
+For example, let's say you're going ahead and partitioning items based on, let's say, the course name, so all the items for course AZ 900 might be stored in one partition. All the items, for let's say AZ- 104 might be stored in a different partition, so now, when you want to go out and find for information for, let's say, the AZ-900 course within your data store, instead of actually searching the entire database for this information, the database engine can just go ahead on to the partition, which has all the information for AZ 900.
+
+This is the primary benefit of basically having partitions So over here, when it comes to the table service, when you go out and add entities, so for each entity you have to go out and decide what would be the partition key and what will be the row key.
+
+So, again, the row key is used to uniquely identify the item within a particular partition
+
+So if you, again, had items all AZ-900 within a particular partition, if you want to go out and help to uniquely identify a particular item within the partition itself, you can go out and decide on something to be the Row key.
+
+So, for example, you might go ahead and choose the order id or even the course id over here as the row key.
+
+So the row key, along with the partition key in this case, can help to uniquely identify this item across the entire database or the entire table service in this particular aspect.
+
+Right, so I thought before we actually go into our lab on how to use a table service, I thought let me go out and explain the table service to you.
+
+# Lab - Azure Table Service
+
+Let's go to storage account and now onto the table Service.
+
+Lets hit on create table. Note over here, you also have something known as a premium table experience when it comes to Azure Cosmos DB. So, Azure Cosmos DB is another no SQL datastore that you have in Azure and even over there. You can actually go out and also host Tables. But you can also go out and use the tables, which is available in storage accounts, so let's go ahead and create a new table. over here
+
+Let's go out and give a name and hit on OK. Now, in order to go ahead and basically enter information into this table. So over here, there's nothing that you can do. You can only go out and select the table and you can go out and hit on delete.
+
+So over here you have something known as these storage explorer. so you can actually go out and use the storage explorer to also work with the various services that you have in your storage account. So if I go on to storage explorer. So over here you can work with your blob containers over here, you can see you have your container.
+
+Also, you can go ahead and upload your files. so you can go out and also download a file as well. You have your file shares also.
+
+And over here, you have your tables. Now you can go on to the customer table and over here. You can go out and start adding your entity. Now, when you go out and add the entry, I said by default, the entity needs to have the partition key in place. And the row key, the name of the property itself is partition key and row key.
+
+It's up to you to decide what are the properties of your item that you want to map onto the partition key and the row key. So, for example, if you go back on to a previous diagram , we had over here, if you want to go ahead and basically add these two items.
+
+So if you want to go out, you can have course name as the partition key. so over here we need to go out and give a value. So let me go ahead and just give AZ 900.
+
+Please note that the partition and Row key are basically of the type string and in the Row key. Let's say I want to go out and add the course ID let me go and add C1 and then you can go out and add additional properties for your entities. So you can go out and click on the add property button.
+
+And over here you can go out and add a property for the additional properties you can see over here, You have different types that are available.
+
+So let me go ahead and add all the information for our first entity over here, so I'll add the price. So over here the price can be added Int32, I'll add the order ID and the customer ID. So I've added the information, let me go ahead and hit on insert
+
+So now you've gone ahead and added an entity. And you can go ahead and add another entity, now again need to go out and add the partition key and the Row key. so over here let me go out and add the partition key as AZ-104 and the row key as the course ID. Now over here in the secondary
+
+I only have the price. So let me go ahead and enter 100 over here. I don't need the order ID and I don't need the customer ID. so I can go out and hit on the cross symbol over here and we can go out and hit on Insert, So over here you can see it has gone ahead and appended null values over here.
+So even though it looks like or has that normal table like design over here, in the end, everything is basically a key value pair that is stored in the table service.
+
+If you go out and hit on query over here, you can go out and basically Query based on the partition key or even the row key, if you don't want the partition key and if you go out and just run the query you'll go out and find the rows which basically or the entity was basically mapped onto the partition key of AZ-104. Right. So in this chapter giving a very simple example when it comes to the table service.
