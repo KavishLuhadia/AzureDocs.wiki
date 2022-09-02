@@ -249,3 +249,131 @@ I can also see what is inside the storage accounts. So I should be able to see a
 
 Right. So in this chapter, I want to give an introduction on to the Azure storage explorer and how you can actually login using your Azure account with the help of Azure storage explorer and see your storage accounts in Azure.
 
+
+# Different Authorization Technique
+
+I quickly want to go through what are the different ways we can go ahead and actually authorize onto Azure storage accounts. So earlier on, we had seen how we could give public access on to the blob's, which was available in the blob service.
+
+From Azure storage explorer, we had seen how to basically add an Azure account and basically get access on to all of the services available in an Azure storage account, but there are different ways we can actually go ahead and authorize maybe a user or an application on to the use of Azure storage accounts. so we can go ahead and make use of access keys. We can go out and make use of shared access signatures. And we can also go ahead and make use of Azure active directory.
+
+# Using Access Keys
+
+Now, in this chapter, I want to show you how you can access your storage account with the help of Access Keys.
+
+So when it comes to your storage accounts, so if I go on to an existing storage account that I have in Azure, so there's a general purpose V2 storage account. In settings, we have access keys. So access keys are used for authorization to go out and authorize the usage of the services that are
+within the storage account. Now, over here, I can go ahead and click on show keys. I could take either key1 or key2.
+So over here, let me go ahead and take key one.
+
+Let me go on to Azure storage explorer. I'll go onto my accounts, so over here I already have one account in place, which it's based on the id and password of my Azure admin account. over here Let me go ahead and click on add an account. Now, since I want to go ahead and use my storage account access keys, I'm going to go ahead and choose the storage account option. over here, I'll go and choose account name and key and go on to next. So over here I have to go out and give the account name
+
+Now, since I've already gone ahead and copied the account key, let me go and place it over here. I'll go ahead and copy the storage account name onto the clipboard. I'll paste it over here. I'll put the same as , the display name I'll go onto next and I'll go out and hit on connect
+
+So now over here, when it comes to local, and attached Over here now I can see that I have attached on to that storage account using the access key.
+
+Now over here again, you have access onto all of the services within the storage account, so the access key gives you full authorization over all of the services that are part of your storage account . At any point in time If you want to go ahead and disconnect this particular connection, you can go in and right click and you can go in and hit on detach So over here you can go in and click on Yes to go ahead and click on detach that connection.
+
+Right. So in this chapter, I just want to show you how you can actually connect onto a storage account using the access keys. This is from Azure storage explorer.
+So in the next set of chapters, we are going to go out and look at these aspects.
+
+# Using Shared Access Signature at Blob Level
+
+So in the last chapter, we had looked at how we can use access keys when it comes to authorization. Let's look at another way that is known as shared access signatures. Now you can go ahead and generate shared access signatures at the blob level for your blob's or you could go to go ahead and generate shared access signatures at the storage account level.
+
+So the first thing we are going to do is let me go on to our containers actually so I'll go onto containers in the blob service. I'll go on to my data container. over here Let me go ahead and first change the access level for my data container and make sure it is private, no anonymous access and hit on OK, so remember over here, if you go out and now take the URL for, let's say, the image, if you go on to a new tab, so you will not be able to view the image because you don't have the required access. Now, if you go on to the object itself over here, you have a tab for generate SAS
+So this is known as the shared access signature. So now this is going to go ahead and generate a unique signature that will allow you to go ahead and
+access this particular blob.
+
+Now to go out and generate this signature, it is going to go ahead and use one of the underlying account access keys to sign that signature. Over here, you can go out and decide what are the permissions that are allowable via this signature
+
+One of the best aspects when it comes to the signature is you can actually go in and decide the validity of the signature itself. So the signature will be valid after the start date and time, and it will not be valid after the expiry date and time.
+
+You can also go ahead and say what are the allowable IP addresses it is applicable from. So over here now, the shared access signature will be valid after 12 :39 on this date and on the same date
+
+If you go out and try to use that same access signature to go out and access this blob, it will not be valid after this particular time. So if I go ahead and click on Generate SAS Token and URL , if I go ahead and scroll down over here, you can see something known as a blob, SAS URL
+
+I can go out and copy it onto the clipboard, go on to a new Tab, place in over here. So there is a lot now that actually goes into this URL. So if you want to go out and actually inspect this URL. So again, you have your storage account name, you have the Blob service, you have the container, you
+have the image or the blob, but then you have a signature. This is the Shared access signature.
+
+So now if you go out and hit on enter, so now you have access onto the blob itself. So over here, without giving public access level onto the container, you are able to now give access individually to this blob via this shared access signature. At the same time, you also have other security aspects in place as to what are the permissions and what are these start an expiry date time.
+
+
+# Shared Access Signature at Account Level
+
+Now, in the last chapter, we are looking at how to generate the shared access signature at the blob level. Now I will show you how to generate the shared access signature at the account level.
+
+So if I go back onto my storage account, if I go on to shard access signature again, let me go out and just hide the menu.
+
+Now, over here, you can actually go ahead and decide on the level of access for the various services since the shared access signature is at the account level. You can go ahead and decide which service you are allowing via the shared access signature?
+
+Remember how different this is from the account keys? The Access Keys, which are part of an account, actually give you complete access onto all the services in the storage account.
+
+But over here you can go ahead and decide, OK, I only want to give access on to the blob service as part of this shared access signature. now because you're giving access onto the blob
+
+You have to make sure that you give access onto the service. You gave access onto the container and you give access onto the objects within the container.
+
+And over here you can go ahead and decide on what are the allowed permissions. So, for example, I don't want someone to go out and create a blob or add a blob onto my container. I don't want someone to go out and have the ability to go out and delete a blob and even write a blob onto my container, or onto the containers in the blob service.
+
+I only want them to have the ability to go out and list the blobs within a container and read permissions. You also have versions when it comes to blob. so over here You can also go out and disable, enable, deletion of versions. Again, you have the start and the expiry date time, the allowable IP addresses and again, it'll go ahead and use one of the access keys when it comes to generating these shared access signature.
+
+Let me go ahead and click on Generate SAS and Connection Strings. And over here, the same thing. You have the connection string, you have the SAS token. And you have the blob SAS URL. Now a common mistake
+
+Which students do is that they'll go out and take the blob service SAS URL they'll go on to another tab They'll try to enter it over here. They'll basically get an error. Now, when it came to a blob, we were able to go in and add that shared across signature in a URL because this was only for the blob. over here, this shared access signature URL is for your entire blob service.
+
+This is something that you can't view via the browser. For that, you have to go out and make use of the storage explorer.
+
+So over here let me go onto manage accounts. Let me go ahead and add an account. let me go ahead and go ahead choose used shared access signature URI. I'll hit on next. Over here I'll go ahead and Paste the URI. Over here based on the shared access signature. Automatically, Azure storage explorer can say that you only have access onto the blob end point. I'll go onto next and I'll go and hit on Connect.
+
+Now you can see that you're connected on to these storage account, via the SAS, that is the shared access signature. And over here you can see that you only have access on to the blob container. Only, you can't see the table service, you can't see the queue service, you can't see the file share service. If you go on to an object over here, if you try to go ahead and let's say delete the object. So let me go out and hit on delete. so you can see you're getting an error. It's failed to start the delete process and because based on the shared access signature, you don't have the right permissions in place.
+
+So we have seen with the help of the shared access signature, we have the ability to now restrict access at a much more granular level. so we can go out and decide on the service to give access to. We can also decide on basically what is a time frame for the access as well. 
+
+Right, So this marks the end of this chapter.
+
+# Stored Access 
+
+Now, in the last chapter, we had gone through shared access signatures when it comes to the account level. Now in this chapter, I want to go ahead and show you something known as a stored access policy. So if I go on to my containers, if I go on to my data container. Over here, we have something known as the access policy. And over here, we can actually go ahead and add something known as a stored access policy.
+
+So the stored access policy can be used along with your shared access signatures to give you more control over the access which is given via the shared access signature.
+
+And let me explain, what is the purpose behind this , once I just go out and create these stored access policy, so if I go ahead and add a policy first over here. So over here let me go ahead and just give a simple policy name. Now, over here also for this policy, you can go out and decide on the permissions that are allowed. So will go ahead and give the read and the list permissions and over here
+
+I can go ahead and decide on the time frame. Again Remember, this is for your container. So this access policy is based specifically for your containers, for the blob service.
+
+So if I go ahead and choose the start time, so I'll go out and choose today and over here again I'll go ahead and choose expiry time but let me go ahead and just change the time.
+
+Right. So over here, I've gone ahead and selected my permissions and also selected these start and the expiry time, let me go ahead and just hit on ok right. So we've got the stored access policy in place.
+
+Now, one of the reasons for having this stored access policy in place. so early on, we had seen in Azure storage explorer how to connect on to this particular storage account using these shared access signature.
+
+Now, let's say that these shared access signature gets in the wrong hands and you want to go ahead and invalidate the shared access signature.
+
+Remember that the shared access signature will only be not valid after the expiry date time that you choose. So the only way for this shared access signature to become invalid is for you to wait until it hits that expiry date and time. But there are a couple of ways you can actually go ahead and make sure that these shared access signature becomes invalid.
+
+One of those ways is to go ahead and associate a stored access policy along with your shared access signature. So over here, we have gone ahead and generated our stored access policy and make sure to go out and also click on Save.
+
+Now, let me go back onto my Storage account. Let me go on to Storage Explorer.
+
+Now, over here for my data container let me go ahead and right click, let me go and get or generate a new shared access signature. So we can go ahead and do it from here itself as well, so remember we will and generated a shared access signature from the Azure portal. You can also go out onto the storage Explorer, could be done from here. you can also go out and do it from here as well. If you go ahead and right Click on your container, you can go ahead and again generate a shared access signature over here as well.
+
+So now over here for these shared access signature, instead of actually going ahead and specifying these start and expiry time over here and giving the permissions, I can go ahead and now link it onto a policy so now the permissions along with these start and expired time will actually be inherited by the policy itself.
+
+So let me go ahead and hit on create to go ahead and basically create this shared access signature. Let me go onto Azure storage Explorer. Let me go out and just detach , the Connection that I have over here. I just go ahead and detach another one or two that I have. Let me go back over here. now I'll go ahead and again, copy the URI. let me go on to Azure storage explorer go onto accounts.
+
+Let me go ahead and add an account. again go ahead and use shared access signature, hit on next. Give the URI Over here, let me go on to next, hit on Connect. And now over here, you can see that you have your data container via a shared access signature.
+
+So now over here we can go out and basically list down the files. If you go onto the files, if you go onto the sample dot txt file, if you go ahead and double click on the file, it'll go out and start the transfer of the file onto the local system. So it works as desired
+
+Now, let's say that the shared access signature gets in the wrong hands. So what you can do is that let's go back onto our policy. So I'll go back on to our containers. I'll go onto our data container. I'll go on to our access policy.
+
+I'll go ahead and now edit the policy. And in the policy if you want, you can go out and basically change the expiry time or I can go onto permissions
+and remove all the permissions now and hit on ok and then click on Save. Now in Azure storage explorer. If I go ahead and let me first of all close this and close whatever tabs I have open, and let me go ahead and click on refresh all.
+
+So now over here, in terms of local and attached, if I go on to my storage accounts, so over here I can see that I don't have, you can see that I just don't have, again, that connection in place let me go out and try to establish the connection again.
+
+So let me go ahead and copy the URI again, go on to storage explorer. So I'll go ahead and add an account, use a Shared access signature, go onto next, add the URI, go onto next hit on Connect.
+
+So if I go on to data, that shared access signature over here, it's saying, the server failed to authenticate the request.
+
+So over here now because we have gone ahead and made changes onto these stored access policy, it has gone ahead and had an effect on that shared access signature. Now, over here, you can see that I also have data one in place. now when it comes to using storage explorer, sometimes there can be these minor issues or glitches in place. So ideally I should only be seeing my data container
+
+But again, the entire purpose of this particular lab is to go ahead and show you the use of stored access policies.
