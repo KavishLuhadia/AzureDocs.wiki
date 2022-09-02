@@ -226,3 +226,26 @@ If you go out and hit on query over here, you can go out and basically Query bas
 I quickly want to go through what are the different ways we can go ahead and actually authorize onto Azure storage accounts. So earlier on, we had seen how we could give public access on to the blob's, which was available in the blob service.
 
 From Azure storage explorer, we had seen how to basically add an Azure account and basically get access on to all of the services available in an Azure storage account, but there are different ways we can actually go ahead and authorize maybe a user or an application on to the use of Azure storage accounts. so we can go ahead and make use of access keys, shared access signatures and Azure active directory.
+
+# Lab Azure Storage Explorer 
+Now, in this chapter, I want to go through a tool that is known as the Azure Storage Explorer.
+
+So this is a free tool that you can actually go ahead and use and explore certain resources in Azure such as Azure storage accounts, and even Azure Cosmos DB. 
+You can actually go ahead and choose the OS that you are working from and you can go out and hit on the download and you can go out and do the installation. It's a very simple and straightforward installation. Now, I've already gone ahead and installed Azure storage explorer on my local machine. So over here, if I actually go onto the Explorer, this is what I get.
+
+Now, if you've gone ahead and installed Azure storage explorer the first time that you actually go out and launch Azure storage explorer, you might actually get this screen. So the screen allows you to go ahead and connect on to a compatible resource in Azure such as your storage accounts.
+
+So this is the first screen that you might get when you go out and launch Azure storage explorer for the first time.
+
+Now, in Azure I have a storage account in place in this storage account, if I go onto my containers so I have a data container in place over here. I have two blobs in place, an image and a sample dot txt file. So in Azure storage explorer, I could go ahead and let's say sign in on to Azure to access my storage resources, so let me go ahead and choose subscription. over here I'll go ahead and choose Azure. go onto next So over here now It will go ahead and ask us to log in with our Azure account. So I'll go ahead and log in Azure admin account and let me go ahead and hit on next.
+So I'll go ahead and enter my password. So now it's going out and performing authentication of my ID against Azure
+So now we are signed in.
+So now over here, it is going to go ahead and show you all of the subscriptions that are part of your account.
+
+So I'll just go ahead and choose my test environment subscription since I have most of my resources over there and let me go ahead and hit on apply
+So now under my subscription, I should be able to see all of the storage accounts that I have. So over here since I'm logging in with my Azure admin account, I can see all of my storage accounts.
+
+I can also see what is inside the storage accounts. So I should be able to see all of my services. So the blob service, the file service, queue service and the table service, if I go on to blob containers, if I go on to my data container. So over here I can see both of the blobs in place and then you can go out and perform the normal operations that you would do from Azure itself. So over here you can actually go out and download the file.You can actually go out and upload files as well, basically your objects. So there's a lot that you can actually do from Azure storage explorer itself.
+
+Right. So in this chapter, I want to give an introduction on to the Azure storage explorer and how you can actually login using your Azure account with the help of Azure storage explorer and see your storage accounts in Azure.
+
