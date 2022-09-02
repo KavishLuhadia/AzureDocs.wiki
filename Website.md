@@ -424,3 +424,13 @@ So just wait for a couple of minutes and then you can try again. If you go onto 
 If you go onto your file shares, you can't access the file shares because remember over here, if you go onto the role assignment tab, if you go out and filter on your storage user. So remember, we've only given access to read the blob Data, not the file data, not the queue data, not the table data.
 
 So now over here, I've actually shown you how you can give access on to a user that's defined in Azure active directory.
+
+# Different Authorization Technique
+
+So in the previous set of chapters, we had seen how we could give access onto storage accounts via the use of access keys, via the use of shared accessing signatures and via Azure Active Directory. So the ideal way to go out and give access, the most secure way to give access is to ensure that you have user defined you can also have application defined in Azure active directory, and they can be given access on to your storage accounts.
+
+That's probably the most secure way to access your storage accounts. But you might have used cases where you can't go out and define users as part of Azure active directory. So one of those use case scenarios might be so let's say there is an audit that is going to be conducted for, let's say, your company, and you want to give access on to the audit personnel to go ahead and access the storage account.
+
+Now, in Azure active directory, you can also go ahead and add guest users. But if this is not possible for you, based on your security policies, what you can do is that you can go out and probably generate a shared access signature. Normally, the audit people will only require temporary access on to your data. It could be just access for a day or a week at the max. So during that time, you can go out and give limited access via shared access signatures. Your applications or your programs, you could also go ahead and embed shared access signatures.
+
+Normally, giving access keys is not the right approach. So this should be your last resort in giving access onto your storage accounts. So I said in my perspective, the more secure way is to go ahead and define your users in Azure active directory, then using shared access signatures and then finally, the use of access keys.
