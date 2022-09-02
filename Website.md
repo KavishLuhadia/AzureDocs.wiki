@@ -377,3 +377,50 @@ So if I go on to data, that shared access signature over here, it's saying, the 
 So over here now because we have gone ahead and made changes onto these stored access policy, it has gone ahead and had an effect on that shared access signature. Now, over here, you can see that I also have data one in place. now when it comes to using storage explorer, sometimes there can be these minor issues or glitches in place. So ideally I should only be seeing my data container
 
 But again, the entire purpose of this particular lab is to go ahead and show you the use of stored access policies.
+
+# Storage Account Access using Active Directory
+
+Now, in this chapter, I want to go ahead and show you how you can authorize yourself onto a stage account using Azure active directory. So remember that Azure active directory , so If I go out and just expand this, so if I go on Azure active directory, this is your identity store in Azure. over here, you can go ahead and define aspects such as Azure users, your groups, your devices, etc..
+
+There's a lot that you can actually do when it comes to the use of Azure active directory. Now, over here, I already have some users in place. Let me just go ahead and create a new user as part of Azure active directly as part of my tenant. So let me go ahead and hit on new user.
+
+So I go ahead and choose the create user option. over here, let me go ahead and just give a name for the user. I'll go ahead and specify it as a name over here. Will go ahead and generate my own password , I will need to change this later on. I'll leave everything as it is and let me go out and hit, on create. So over here, I should be seeing my user in place, its storage user, so the complete id of this user is given over here.
+
+It's basically also the name of the user along with my tenant name. So let me go ahead and copy this. So it's copied in notepad.
+
+Now, in order for this user to go out and access my storage account, I need to go out and give specific permissions to this user for my storage account. So in another tab, let me go on to my storage account. Now for resources in Azure, there is something known as access control.
+
+So over here, you basically give role assignments for your users that give access to resources in Azure. So in order for my user, this new user, to go out and have access onto this storage account, I need to go ahead and click on ADD over here and add a role assignment.
+
+In the role assignment, I'm first going to go ahead and add the reader role and over here, I can go out and search for my user. So I choose storage user and I can go out and hit on save, so by giving reader access on to this particular storage account, I am basically giving access, onto that user to go out and read various aspects of this storage account.
+
+So let me go ahead and hit on save.
+
+That is the first role assignment. now for storage accounts since it has underlying data such as your blobs. There is one more role that is also available. So if I go ahead and click on ADD again, Add role assignment's over here
+
+If I go ahead and actually scroll down, there is something known as storage blob data contributor data owner etc..
+
+So at these storage account service level, you also have different roles. So let's say you only want this user to go out and have the ability to go out and read the blob data in the storage account.
+
+You can go out and choose storage blob data reader. again You can go ahead and choose your user. And then go ahead and hit on save.
+
+So now you've gone ahead and given access on to this user. Now we need to go ahead and log in via Azure storage explorer. so again I'll go on to managed accounts. Let me go ahead and add an account. So this time I'll again add an Azure account and hit on next, now over here, I need to go ahead and sign in as this new user. I'll go onto next. Enter my password.
+
+Now, for a new user, you have to go ahead and create a new password and hit on sign in
+
+So now it's authenticating onto Azure in Storage explorer. so over here you can see now you have access on to the default directory the test subscription and this is only because we have given access onto that Storage account.
+
+I'll go ahead and hit on apply So, now over here we have the one as our Azure account user, and over here you can see you have access as your storage user over here You can see you only have access on to that storage account, as an Azure account admin I can see other storage accounts in place and other aspects or other artifacts as well.
+
+But because I've only given access to that specific storage account, I can only see that storage account in place. if I go onto my blob containers
+So I can see my container in place. again, I should only have read access because I only give the storage blob data read access for this particular container or this particular storage account.
+
+Now, I should only having read access because remember, I'd only given the blob data reader access. If I go ahead and try to delete this file.
+
+If I hit on delete, So over here, we are getting an error as expected. Now in case if you are not seeing your storage account, or you can't see your data container. It just takes a couple of minutes for the role based access control to take effect.
+
+So just wait for a couple of minutes and then you can try again. If you go onto your tables, you can see that you can't access any tables.
+
+If you go onto your file shares, you can't access the file shares because remember over here, if you go onto the role assignment tab, if you go out and filter on your storage user. So remember, we've only given access to read the blob Data, not the file data, not the queue data, not the table data.
+
+So now over here, I've actually shown you how you can give access on to a user that's defined in Azure active directory.
