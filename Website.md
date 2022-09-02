@@ -434,3 +434,157 @@ That's probably the most secure way to access your storage accounts. But you mig
 Now, in Azure active directory, you can also go ahead and add guest users. But if this is not possible for you, based on your security policies, what you can do is that you can go out and probably generate a shared access signature. Normally, the audit people will only require temporary access on to your data. It could be just access for a day or a week at the max. So during that time, you can go out and give limited access via shared access signatures. Your applications or your programs, you could also go ahead and embed shared access signatures.
 
 Normally, giving access keys is not the right approach. So this should be your last resort in giving access onto your storage accounts. So I said in my perspective, the more secure way is to go ahead and define your users in Azure active directory, then using shared access signatures and then finally, the use of access keys.
+
+# Storage Account Replication
+
+Now, in this chapter, I want to go through data redundancy, which is available for your Azure storage accounts. So if you go onto your storage accounts, if you go ahead and add a new storage account.
+
+So over here, let me go out and basically choose the type of storage account general purpose V2. So there was something available known as replication.
+So you have replication options just locally redundant storage zone, redundant storage, etc.. So now I want to go ahead and explain what are these different options?
+
+So what happens that the main point of data redundancy is that, Azure makes multiple copies of your data, when they are stored.
+
+So, for example, when you go ahead and upload a file or an object onto the Azure storage account, remember, that object is stored on an underlying storage device which will be part of an Azure data center. over here
+The storage account is an abstraction service, which basically gives you access onto your file or your object.
+
+Now, what happens if the underlying storage device is not available? That means you don't have your file in place.
+
+And normally organizations or companies that are heavily dependent on these objects, if they need those objects to be available most of the time, this can be an issue. That's why, Azure provides different ways in which your data can be replicated, this helps to protect against planned and unplanned events. So if there is a hardware failure or a network failure or a power outage, you can go ahead and make use of these different data redundancy options.
+
+So the first and most basic option is the Locally redundant storage option, so when it comes to the cost, this is the least cost option. Basically, you pay less. now in Locally redundant storage when you have your storage account that is available in a particular location.
+
+So in a data center, when you go ahead and basically upload your file or your object, here three copies of your data are made. This helps to protect against server rack or drive failures. So if I go out and basically scroll down, so over here you will have three copies of your data over here that might be made on different storage devices. So over here even if one storage device, were to go down, you can still access your object via the storage account
+
+Because the storage account might go on to another storage device to go ahead and access your object. So this is locally redundant storage, but what happens if the entire data center were to go down, then you still don't have your object in place.
+
+Then we have the next level of protection, which is known as zone redundant storage. So this helps to protect against data center level failures. Now within a particular Azure region, so, for example, let's say central U.S.. The region is made up of different availability zones, so over here, each zone is a collection of multiple data centers.
+Every region has a lot of Azure, data centers and these data centers are split via availability zones. So there is an isolation between these zones at the same time, there is also connectivity between these zones as well.
+
+So when an object is actually stored in a storage account, yes, it will be stored in this availability zone, but that object will also be copied onto another data center in another availability zone. So over here, even if one data center were to go down, you will still have your object available because it might be available in other data centers, which are part of other availability zones.
+
+Now, let's look at our next redundancy option, so over here now we have geo redundant storage, so the entire purpose of zone redundant storage is that, if you go back on to Zone redundant storage, So over here, this helps to protect against data center level failures.
+
+But what happens if the entire region were to go down?
+
+So for business critical applications, this can't be an issue. So then what you can do is that you can go ahead and make use of Zone redundant storage.
+So over here, your data is actually replicated on to a different region altogether. So Over here as an example I'm going ahead and showing you two regions, so let's say you create your storage account in the central U.S. region and over here you basically go ahead and choose geo redundant storage.
+
+So firstly, on the central U.S. region, which is your primary region. When you copy an object onto your storage account, it will be copied three times in the primary doing using LRS, So over here it'll be copied onto different storage devices. At the same time, the data will be copied onto another region. Now, the decision on the secondary region is up to Azure So, Azure has this concept of region pairs wherein they have already gone ahead and decided what are the regions that need to be paired together in this particular use case. So the data in the secondary region will also be copied using LRS. So over here, even if the entire central U.S. region goes down, it will be available in the secondary region.
+
+Now we also have a variant of Geo redundant storage, and that is read access geo redundant storage. So in the earlier case, what happens is that your data is being replicated from one region onto another. Now you can only access the data in this region if this region goes down, but in read access geo redundant storage. You can actually access your data in both regions at the same time. So if an application needs access on to objects in both of its regions, you can go ahead and choose read access geo redundant storage.
+
+Now, if I go out and scroll down, there is another variant when it comes to geo redundant storage and that is geo zone redundant storage.
+We also have that variant of Read Access Geo Zone redundant storage. So how this is different from the normal geo redundant storage, is that so Remember, over here in the primary region, everything is replicating, using LRS. So over here, if a data center goes down in the primary region, then you won't be able to access your data until a failover happens onto the secondary region. But if you go onto geo zone, redundant storage over here your data is made available in the primary region using availability zones. In the secondary region It will be the same using LRS
+
+Right. So this is an explanation behind the different redundancy options that you have for storage accounts.
+
+# Lab - Trying out Redundancy
+
+Now, here we are in Azure. Now let's go ahead and create a storage account which has a different redundancy option. So let me go ahead and choose a storage account. Over here let me go ahead and choose an existing resource group.
+
+Now, over here, let me go ahead and give a unique account name, I'll go and leave the location as it is. I'll leave the performance as it is and I'll leave the account kind as It is. And over here. Let me go ahead and choose read access geo redundant storage.
+
+Let me go on to next for Networking, leave everything as it is. Go on to data protection. Go on to advance. Go on tags. Go on to review and create and let's go out and create this storage account. Let's come back once you have the storage account in place.
+
+Now, once we have the storage account in place, so I'll go ahead on to the resource, now over here, I'll go on to Container's let me go out and create a new container. So I'll go out and again give a name for the container. I'll hit on create.
+
+I'll go onto the container. Let me go ahead and again upload an object that I have on my local system. So, again, I'll go ahead and let's say upload the sample dot txt file. let me go out and hit on upload.
+
+Right So we have this in place.
+
+Now, if I go on to my storage account, if I go on to the over view. so remember, we had gone ahead and enabled Read access Geo redundant storage.
+So over here you can see the replication type. And now over here in the status, you can see that you have something known as primary available
+and secondary available. And you can see that you have two locations for your storage account.
+
+So you have the main north Europe region and you have the West Europe region. So now the data in your storage account is going to be replicated on to the West Europe region. Now, if I go on to the geo replication option, so you can see both of your end points in place.
+
+Here You can you can also go out and prepare for a fail over if you want to. So that means that, remember, your primary region is north Europe, in a fail over your primary region will become the west Europe location.
+
+Now over here, let me go on to my containers again. I'll go onto my data container. I'll go onto my sample dot txt file. , I'll go and copy the URL and let me go on to a new tab. So Over here because I don't have the right access in place, so let me go ahead on to the container, change the access level onto blob anonymous access hit on OK, so now let me go ahead and refresh the page and now you can see the contents of the file.
+
+So now over here, we are accessing this particular blob in our primary location. If you want to go ahead and access this file in the secondary location in the West Europe location, you have to go ahead and append secondary onto this URL and hit on enter.
+
+And now you are accessing this file from the West Europe location, from your secondary location, remember, because it chose the replication options. If I go back on to the overview. So over here in the replication because we have gone ahead and chosen read access geo redundant storage. That means your data is also readable from the secondary location.
+
+Right. So in this chapter I want to go out and give you an example when it comes to the replication options.
+
+# Access Tiers
+
+Now in this chapter. I want to give an introduction on to the Access Tiers feature, which is available for the blob service in your storage account.
+
+Now, when it comes to your storage account, when it comes to the pricing. One of the aspects for the pricing that you pay for is based on the amount of storage. So over here from the Microsoft pricing page for the Blob service, for the Azure storage accounts, I'm giving you an example on the pricing for the blob service. So over here, when you look at the first 50 terabytes per month.
+
+You can see that there is something known as different access levels over here different access tiers, so, you have something known as the hot, the cool and the archive access still. Now by default, when we have been uploading our blobs in the blob service. Everything was being uploaded in the hot access tier
+
+Over here, when you go out and do a comparison of the cost, you can see that the cost is less when it comes to the cool access tier and the cost is even much more less when it comes to the archive access tier .
+
+So when it comes to the storage of your objects, there is a difference when it comes to choosing an access tier. Now, even though over here you are looking at quite a less cost when it comes to the GB aspect. But when a company starts storing millions and millions of objects in a storage account, this price point actually becomes important.
+
+And that's why we have this concept of these different access tiers.
+
+So there are these three access tiers which are available, so you have the hot, the cool and the archive access tier
+
+Now, the hot access tier is used for data that is accessed frequently, the cool access tier is used for data that is accessed infrequently and stored for at least 30 days. You then have the archive access tier. This is used for data that is rarely accessed and stored for at least 180 days. When it comes to the hot and the cool access tier.
+
+This is actually enabled at the storage account level. The archive access tier can only be enabled at the blob level.
+
+#Lab Access Tiers
+
+Right, so in this chapter, I first want to go out and give an introduction on to this feature of access tiers So here we are in Azure. now I currently have a set of storage accounts in place. now if I go on to one of my existing storage accounts now over here.
+
+The access tier that has been set for this storage account is the hot access tier. Now, when you go ahead and actually create a storage account, if I go on to another tab, if I go onto storage accounts, if I go ahead and create a new storage account.
+
+Over here, if I go out and scroll down and if I go out and choose storage V2, and over here let me go and quickly choose a resource group, give a unique storage account name. I'll go onto next for networking. I'll go onto data protection and let me go on to advanced
+
+Now in advanced, you have something known over here, as the blob access tier. so over here, you can go ahead and decide what should be the default access tier for objects that are uploaded onto this storage account. So by default, it goes ahead and adds the hot access tier. over here
+
+You are not going to see the option of the archive access tier. At these storage account level You can only go ahead and choose having the hot or the cool access tier. And remember, all of these tiers make a difference when it comes to the pricing for storage for the underlying objects.
+
+If you have an existing storage account like we have over here, if you go on to the configuration for your storage account over here, you can actually go ahead and choose to change what is a default access tier for your blob. So this is something that you can do. So if I go ahead and choose the cool access tier. So let me go ahead and click on Save. Right.
+
+So that is done, so it's saying the settings might take 30 seconds to take effect. If I go on to the containers, if I go on to an existing container, so there are some files I have in place. now, earlier on these files were basically of the hot access tier, but now I can see that it has all been changed on to the cool access tier.
+
+So if I go onto the files over here, I can see all of it is now the cool access tier. So this is now a property at the account level, whenever we upload an object onto the storage account, it will be a part of the cool access tier
+
+And that means we are now paying less for the storage of this object in the storage account. Now, for us personally, if you're just having two or three objects, it doesn't make a difference at all. It makes a difference when you start storing a large set of objects in the storage account.
+
+Now you can go on to each individual blob and object, basically. Over here also, you have the option of changing the tier. so if I go ahead and click on change tier, over here in the access tier at an individual blob level, you can also go out and change the tier. And over here, you can see that you have the additional aspect of choosing the archive access tier. So in your storage account You have the ability to mix and match. so your blob's can be either in the hot, the cool or the archive access tier. At the storage account level, you can go in and decide what should be the default access tier for the objects that you have in your storage account.
+
+# Lab Storage Account Achieve Access Tier
+
+Now, in this chapter, I want to go through the archives access tier. so remember this access, tier can only be enabled at the individual blob level.
+Now, the archive access tier is the least cost option when it comes to your storage of your blog objects, then why can't we just go ahead and store everything using the archive access tier. And that's because there is a small caveat when it comes to storing your objects in the archive, access tier.
+
+As soon as you go ahead and choose the archive access tier for your object, you can't directly go ahead and access the object itself. If you want to go ahead and access the objects, let's say you want to go ahead and open the object, you want to go ahead and edit the object, you want to go out and do anything with an object. The first thing that you need to do is to go ahead and re hydrate that particular object in order to access it.
+
+So you had a file in place you had to go out and rehydrate that file. So in this rehydration process, you are going to go out and change the access tier for the underlying object onto either the hot or the cool access tier that is the only way you can actually go ahead and access the object and it takes time to go out and rehydrate that object.
+
+So when you go with the rehydration process, there are two options in place. You can go ahead and choose the standard priority. Here the request is basically processed in order and it can take up to 15 hours to actually go ahead and change the access tier for that object. And only after this time you can actually go out and access the object and then you have high priority.
+
+But again, over here you could have the request basically finishing under one hour for objects under 10 gigs of size. So again, over here, if you're looking at minimizing storage cost, that is still a process when it comes to accessing the object itself.
+
+That is why you should only go out and use the archive access tier for those objects that are not accessed that frequently at all.
+
+Basically, those objects which are archived in nature. So if I go onto Azure So over here, I basically in my container, I have basically an object , our sample dot txt file . if I go out and change the tier. And over here, If I go ahead and choose the archive access tier Over here also its giving you that information, warning that in order to go ahead and basically access the object, it needs to be rehydrated back onto either the hot or the cool access tier, which could take around several hours.
+
+So let me go ahead and hit on Save. So once you have this in place, you can see that it's currently being archived and it can't be downloaded, so even over here you can't see the download option. If you go on to edit, you will not be authorized to edit the object because it is now in that archive state. Over here also you can see it is in the archive Access tier. The only way to go out and actually access this object is to go on to the object . Again, change the tier either onto the hot or the cool access tier and over here, You have that Re hydrate priority.
+And remember, this will take time. 
+Right. So in this chapter, I want to go through it archives access tier
+
+# Costing Aspect of Access Tier
+
+Now, in this chapter, I just want to go through some other important costing aspects when it comes to the blob's in your storage account.
+So I talked about access tiers. I talked about the pricing when it comes to the storage of your objects. So the storage cost of objects in the cool access tier is less than that of objects in the hot access tier and the storage of objects in the archive access tier is basically less than that of the cool access tier. This is when it comes to the storage costs.
+
+But when it comes to Azure storage accounts, there are other costs that you also have to take into perspective. So you also have different costs when it comes to the right operations. So in the right operations or even in the read operations. So these are read operations per 10000.
+
+So again, if you just have a few objects, this doesn't make a difference. But for companies that store millions of objects, this does make a difference. So reading an object in the hot access tier is less than that of the cool access tier. So here you can see it is more. And in the archive it's even more. When looking at read operations over here These are read operations based on the fact that they're going to go out and convert them onto either the hot or the cool access tier That is why it is very important to understand.
+
+Remember those definitions of the cool and the archive access tier. It is used for data that is accessed infrequently when it comes to the cool access tier and the archive access tier for data that is rarely accessed. So over here Yes, you are saving on storage costs, but if you have objects that are being read frequently, that are being updated frequently, then don't go ahead and choose the cool, or the archive access tier.
+
+In the end, you might be spending more. If you have objects that are accessed frequently, go ahead and choose the hot access tier. Another important
+concept is something known as an early deletion fee. When you go out and have an object in the cool access tier there, that is an assumption that that object will be in that access tier for at least 30 days, even when it comes to the archive access tier that is an assumption that that object will be in the archive access tier for at least 180 days.
+
+If you have a blob in the cool access tier and you go out and decide to change the access tier on to, let's say, the hot access tier after just 10 days, then you are still charged for the cost for the additional or the spare 20 days of the cool access tier. This is known as the early deletion fee.
+
+So if you are really sure on the requirements on the storage of your objects, then go ahead and decide on what should be the right access tier for the objects in your storage account.
